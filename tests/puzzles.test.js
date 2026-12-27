@@ -18,6 +18,12 @@ for (const { id, title } of index) {
   test(`${id}: exactly one solution, and it is the stored answer`, () => assert.deepEqual(solve(p, { limit: 2 }), [p.answer].map(a => ({ ...a }))));
   test(`${id}: the house rule is needed`, () => assert.ok(solve(p, { limit: 2, houseRule: false }).length > 1));
   test(`${id}: there is one murderer`, () => assert.ok(murderer(p)));
+  if (p.hints.length) test(`${id}: the hints place everyone correctly and name the murderer`, () => {
+    const placed = {};
+    for (const [, name, r, c] of p.hints.join(' ').matchAll(/(\w+): row (\d+), column (\d+)/g)) placed[p.people.find(x => x.name === name).id] = (r - 1) * b.n + (c - 1);
+    assert.deepEqual(placed, { ...p.answer });
+    assert.ok(p.hints.at(-1).endsWith(`${murderer(p).name} is the murderer.`));
+  });
 }
 test('first case: 53 solutions without the house rule', async () => {
   assert.equal(solve(await read('grand-theatre-1.json'), { houseRule: false }).length, 53);

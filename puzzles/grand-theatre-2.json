@@ -242,5 +242,18 @@
   "H": 46,
   "V": 61
  },
- "hints": []
+ "hints": [
+  "Greta was in a corner of the Foyer. The Foyer has four corners, but a plant and a table fill the two in row 8. That leaves row 9, column 1 or column 7.",
+  "Agnes is an artist, so she was in a starred area, on a diagonal with Greta. From row 9 column 1, that diagonal crosses the Stage at row 4 column 6 and row 3 column 7. From row 9 column 7, it reaches the Dressing Rooms at row 3 column 1. Agnes was in one of those three squares.",
+  "Elise is an artist too, and only one plant can be reached from a starred area: the one in row 1, column 7. So she was at row 1 column 6 or row 2 column 7.",
+  "Look at the columns in the first three hints. Greta, Agnes and Elise can only be in columns 1, 6 and 7. Three people fill three columns, so nobody else was in any of them.",
+  "The free corners of the Auditorium are row 5 column 3, row 6 column 8 and row 7 column 7. Column 7 is taken, so Boris was in column 3 or 8. Hugo was one column west of him, in column 2 or 7, and 7 is taken again. So Hugo was in column 2. Boris: row 5, column 3.",
+  "Columns 4, 5, 8 and 9 are left for Clara, Dario, Felix and Victor. Felix was three columns west of Victor, and only 5 and 8 are three apart. Felix was in column 5 and Victor in column 8.",
+  "Clara and Dario have columns 4 and 9. Every square in column 9 is next to a wall, so Dario was in column 4 and Clara in column 9. In column 4, only row 3 and row 6 are free and away from the walls, so Dario was in one of those.",
+  "Clara was two rows south of Hugo. Compare the free squares of columns 2 and 9, and remember that Boris has row 5. Only two pairs fit: Hugo in row 1 with Clara in row 3, or Hugo in row 6 with Clara in row 8.",
+  "Suppose Hugo was in row 1 and Clara in row 3. Dario would be in row 6, Elise in row 2, Agnes in row 4 and Greta in row 9. Rows 7 and 8 would be left for Felix and Victor. A table blocks row 8 column 8, so Victor would be in row 7, in the Café with nobody else. Impossible, because the murderer was with him. Hugo: row 6, column 2. Clara: row 8, column 9.",
+  "Hugo has row 6, so Dario: row 3, column 4. That closes row 3 to Agnes. Agnes: row 4, column 6. Her diagonal then leads to Greta: row 9, column 1. Column 6 is taken, so Elise: row 2, column 7.",
+  "Rows 1 and 7 are left for Felix and Victor. A shelf blocks row 1 column 8. Victor: row 7, column 8. Felix: row 1, column 5.",
+  "Victor was in the Café, and the only other person there was Clara. Clara is the murderer."
+ ]
 }
