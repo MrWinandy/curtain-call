@@ -44,17 +44,39 @@ export function clueText(p, person) {
     side: () => `${c.side} of ${name(c.who)}`,
     diagonal: () => `on the same diagonal as ${name(c.who)}`,
   }[c.type]();
-  return `${person.she ? 'She' : 'He'} was ${say}.`;
+  const when = c.when ? ` ${c.when} ${p.event}` : '';
+  return `${person.she ? 'She' : 'He'} was ${say}${when}.`;
+}
+
+// 'swap' house rule: exactly two starred people changed places at `p.event`. Squares are always those after it.
+// The person found after the event on the square where `id` stood before it.
+export const swapped = (swap, id) => id === swap?.[0] ? swap[1] : id === swap?.[1] ? swap[0] : id;
+
+/** The pairs who may have changed places. Without the house rule, that is any two people. */
+export function swapPairs(p, houseRule = true) {
+  const may = p.people.filter(x => x.star || !houseRule).map(x => x.id);
+  return may.flatMap((x, k) => may.slice(k + 1).map(y => [x, y]));
+}
+
+// A clue about the time before the swap is a clue about whoever stood on those squares after it.
+function rules(p, b, houseRule, swap) {
+  if (!swap) return clueRules(p, b, houseRule);
+  const at = when => clueRules({ ...p, people: p.people.filter(x => (x.clue.when || when) === when) }, b, houseRule, p.people.map(x => x.id));
+  const after = at('after'), before = at('before'), then = id => swapped(swap, id);
+  return {
+    one: [...after.one, ...before.one.map(([id, f]) => [then(id), f])],
+    two: [...after.two, ...before.two.map(([x, y, f]) => [then(x), then(y), f])],
+  };
 }
 
 // one: tests on one person's square. two: tests on a pair of squares.
-function rules(p, b, houseRule) {
-  const one = [], two = [], ids = p.people.map(x => x.id);
+export function clueRules(p, b, houseRule, ids = p.people.map(x => x.id)) {
+  const one = [], two = [];
   for (const { id, star, clue: c } of p.people) {
     const others = ids.filter(x => x !== id);
     const only = f => { one.push([id, f]); others.forEach(o => one.push([o, i => !f(i)])); };
     const apart = list => list.forEach(o => two.push([id, o, (i, j) => b.area(i) !== b.area(j)]));
-    if (houseRule && star && p.ruleType !== 'balance') one.push([id, i => !!p.areaInfo[b.area(i)].star]);
+    if (houseRule && star && !p.ruleType) one.push([id, i => !!p.areaInfo[b.area(i)].star]);
     const edge = c.edge === 'first' ? 0 : b.n - 1;
     ({
       victim() {},
@@ -89,12 +111,23 @@ function tilt(p, b, at) {
 export function keepsHouseRule(p, at) {
   const b = board(p);
   if (p.ruleType === 'balance') return tilt(p, b, at) === 0;
+  if (p.ruleType === 'swap') return at.swap.every(id => p.people.find(x => x.id === id).star);
   return p.people.every(x => !x.star || p.areaInfo[b.area(at[x.id])].star);
 }
 
-/** Every solution, up to `limit`, as { personId: squareIndex }. */
+/** Every solution, up to `limit`, as { personId: squareIndex }. With the 'swap' rule, `swap` holds the two who changed places. */
 export function solve(p, { limit = Infinity, houseRule = true } = {}) {
-  const b = board(p), { one, two } = rules(p, b, houseRule), found = [];
+  if (p.ruleType !== 'swap') return arrangements(p, limit, houseRule);
+  const found = [];
+  for (const swap of swapPairs(p, houseRule)) {
+    if (found.length >= limit) break;
+    found.push(...arrangements(p, limit - found.length, houseRule, swap).map(at => ({ ...at, swap })));
+  }
+  return found;
+}
+
+function arrangements(p, limit, houseRule, swap) {
+  const b = board(p), { one, two } = rules(p, b, houseRule, swap), found = [];
   const victim = p.people.find(x => x.victim).id, ids = p.people.map(x => x.id);
   const start = Object.fromEntries(ids.map(id => [id, b.cells.filter(i => one.every(([w, f]) => w !== id || f(i)))]));
   const links = Object.fromEntries(ids.map(id => [id, two.flatMap(([a, c, f]) =>
