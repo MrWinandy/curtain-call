@@ -1,7 +1,7 @@
 // Makes a new case on the floor plan and cast of an existing one.
 // node tools/generate.mjs <base-id> <new-id> "<title>" [seed]
 import { readFile, writeFile } from 'node:fs/promises';
-import { board, solve, OBJECTS, murderer } from '../src/engine.js';
+import { board, solve, keepsHouseRule, OBJECTS, murderer } from '../src/engine.js';
 const [base, id, title, seedArg = '1'] = process.argv.slice(2);
 if (!/^[a-z0-9-]+$/.test(id || '') || !title) { console.error('Usage: node tools/generate.mjs <base-id> <new-id> "<title>" [seed]'); process.exit(1); }
 const dir = new URL('../puzzles/', import.meta.url), read = async f => JSON.parse(await readFile(new URL(f, dir)));
@@ -19,7 +19,7 @@ function scene() {
     const cells = shuffle(ids).map((_, r) => r), cols = shuffle(cells), at = shuffle(cells.map(r => r * b.n + cols[r]));
     if (!at.every(b.open)) continue;
     const a = Object.fromEntries(ids.map((x, k) => [x, at[k]]));
-    if (p.people.some(x => x.star && !p.areaInfo[b.area(a[x.id])].star)) continue;
+    if (!keepsHouseRule(p, a)) continue;
     if (ids.filter(x => b.area(a[x]) === b.area(a[victim])).length !== 2) continue;
     return a;
   }
