@@ -15,6 +15,11 @@ for (const { id, title } of index) {
     for (const g of [p.areas, p.objects]) { assert.equal(g.length, b.n); g.forEach(r => assert.equal(r.length, b.n)); }
     p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) was .+\.$/));
   });
+  test(`${id}: names run A, B, C and so on, and the victim's starts with V`, () => {
+    p.people.forEach(x => assert.equal(x.name[0], x.id));
+    assert.equal(p.people.filter(x => !x.victim).map(x => x.id).join(''), 'ABCDEFGHIJKLMNOPQRSTU'.slice(0, b.n - 1));
+    assert.equal(p.people.find(x => x.victim).id, 'V');
+  });
   test(`${id}: exactly one solution, and it is the stored answer`, () => assert.deepEqual(solve(p, { limit: 2 }), [p.answer].map(a => ({ ...a }))));
   test(`${id}: the house rule is needed`, () => assert.ok(solve(p, { limit: 2, houseRule: false }).length > 1));
   test(`${id}: the answer respects the house rule, and other arrangements break it`, () => {

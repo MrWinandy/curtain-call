@@ -4,12 +4,21 @@ import { OBJECT_ART, face } from './art.js';
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
 let p, b, state, past, chosen = null, noting = false;
-const empty = () => ({ pos: {}, x: {}, notes: {}, auto: false, hint: 0 });
+const empty = () => ({ pos: {}, x: {}, notes: {}, auto: false, hint: 0, renamed: true });
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode: play on without saving */ } },
 };
+// Progress saved before a published case changed its characters' letters (formerIds) still uses the old ones.
+function load(id) {
+  const s = store.get(`case:${id}`);
+  if (!s || s.renamed || !p.formerIds) return s;
+  const now = x => p.formerIds[x] || x;
+  s.pos = Object.fromEntries(Object.entries(s.pos || {}).map(([x, i]) => [now(x), i]));
+  s.notes = Object.fromEntries(Object.entries(s.notes || {}).map(([i, t]) => [i, [...t].map(now).sort().join('')]));
+  return s;
+}
 const save = () => store.set(`case:${p.id}`, state);
 const remember = () => { past.push(JSON.stringify(state)); if (past.length > 200) past.shift(); };
 const person = id => p.people.find(x => x.id === id);
@@ -114,7 +123,7 @@ $('hint').onclick = () => {
 
 async function open(id) {
   p = await (await fetch(`puzzles/${id}.json`)).json(); b = board(p);
-  state = { ...empty(), ...store.get(`case:${id}`) }; past = []; chosen = null; noting = false;
+  state = { ...empty(), ...load(id) }; past = []; chosen = null; noting = false;
   store.set('last', id);
   $('title').textContent = p.title; $('intro').textContent = p.intro; $('rule').textContent = p.rule;
   $('ppl').innerHTML = p.people.map(x => `<button id="p${x.id}" data-p="${x.id}" class="${x.victim ? 'vic' : ''}">${face(x)}<span><strong>${x.name}${x.star ? ' ★' : ''}</strong>${x.victim ? 'The victim. ' : ''}${clueText(p, x)}</span></button>`).join('');

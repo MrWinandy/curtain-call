@@ -35,6 +35,7 @@ For a new floor plan, copy a file in `puzzles/`, edit it, and add it to `puzzles
 - `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `~` water (use `~` in `areas` too)
 - `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it"
 - `marks`: optional words on the plan, each as text, x and y
+- `people`: names run A, B, C and so on in order, and the victim's starts with V. Each `id` is the first letter of the name
 - `answer`: row times grid size plus column, both counted from 0
 
 ## Where things are
