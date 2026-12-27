@@ -1,0 +1,246 @@
+{
+ "id": "grand-theatre-2",
+ "title": "Encore at the Grand Theatre",
+ "intro": "Victor the critic will not be reviewing tonight's show. Work out where all nine people stood. Whoever was alone in an area with him is the murderer.",
+ "rule": "artists, marked with a ★, were always in a starred area (Dressing Rooms or Stage). Other people could be anywhere, starred areas included.",
+ "areas": [
+  "DDDTTTTPP",
+  "DDDTTTTPP",
+  "DDTTTTTPP",
+  "WWTTTTTPP",
+  "WWAAAAAAC",
+  "WWAAAAAAC",
+  "WAAAAAACC",
+  "FFFFFFCCC",
+  "FFFFFFFCC"
+ ],
+ "objects": [
+  "SCT...LS.",
+  "R.C.RR..K",
+  ".K..RR.K.",
+  "T.K...C.S",
+  "C..C.C.L.",
+  "K.C.C.C.T",
+  ".L.C.C.C.",
+  "L.RR.T.TC",
+  ".CRRS...S"
+ ],
+ "areaInfo": {
+  "D": {
+   "name": "Dressing Rooms",
+   "the": "the Dressing Rooms",
+   "where": "in the Dressing Rooms",
+   "colour": "#f7b3c2",
+   "label": [
+    1.5,
+    2
+   ],
+   "star": true
+  },
+  "T": {
+   "name": "Stage",
+   "the": "the Stage",
+   "where": "on the Stage",
+   "colour": "#e9b872",
+   "label": [
+    4.5,
+    4
+   ],
+   "star": true
+  },
+  "P": {
+   "name": "Props Store",
+   "the": "the Props Store",
+   "where": "in the Props Store",
+   "colour": "#c9c3bd",
+   "label": [
+    8,
+    4
+   ]
+  },
+  "W": {
+   "name": "Workshop",
+   "the": "the Workshop",
+   "where": "in the Workshop",
+   "colour": "#a9cfd6",
+   "label": [
+    1,
+    6
+   ]
+  },
+  "A": {
+   "name": "Auditorium",
+   "the": "the Auditorium",
+   "where": "in the Auditorium",
+   "colour": "#dd8f86",
+   "label": [
+    4.5,
+    7
+   ]
+  },
+  "C": {
+   "name": "Café",
+   "the": "the Café",
+   "where": "in the Café",
+   "colour": "#f6e08c",
+   "label": [
+    8,
+    9
+   ]
+  },
+  "F": {
+   "name": "Foyer",
+   "the": "the Foyer",
+   "where": "in the Foyer",
+   "colour": "#cbb7e6",
+   "label": [
+    3,
+    9
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Agnes",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#7a3b1d",
+    "style": "long"
+   },
+   "clue": {
+    "type": "diagonal",
+    "who": "G"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Boris",
+   "she": false,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#222222",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "A"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Clara",
+   "she": true,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#d9d3cf",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "H",
+    "by": 2
+   }
+  },
+  {
+   "id": "D",
+   "name": "Dario",
+   "she": false,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#3a2013",
+    "style": "short"
+   },
+   "clue": {
+    "type": "inner"
+   }
+  },
+  {
+   "id": "E",
+   "name": "Elise",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#e0a63a",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "near",
+    "object": "L"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Felix",
+   "she": false,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#b5532a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "V",
+    "by": -3
+   }
+  },
+  {
+   "id": "G",
+   "name": "Greta",
+   "she": true,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "F"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Hugo",
+   "she": false,
+   "look": {
+    "coat": "#222222",
+    "hair": "#c9c9c9",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "B",
+    "by": -1
+   }
+  },
+  {
+   "id": "V",
+   "name": "Victor",
+   "she": false,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#111111",
+    "style": "short"
+   },
+   "clue": {
+    "type": "victim"
+   }
+  }
+ ],
+ "answer": {
+  "A": 32,
+  "B": 38,
+  "C": 71,
+  "D": 21,
+  "E": 15,
+  "F": 4,
+  "G": 72,
+  "H": 46,
+  "V": 61
+ },
+ "hints": []
+}

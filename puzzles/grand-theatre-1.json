@@ -1,0 +1,257 @@
+{
+ "id": "grand-theatre-1",
+ "title": "Curtain call at the Grand Theatre",
+ "intro": "Victor the critic will not be reviewing tonight's show. Work out where all nine people stood. Whoever was alone in an area with him is the murderer.",
+ "rule": "artists, marked with a ★, were always in a starred area (Dressing Rooms or Stage). Other people could be anywhere, starred areas included.",
+ "areas": [
+  "DDDTTTTPP",
+  "DDDTTTTPP",
+  "DDTTTTTPP",
+  "WWTTTTTPP",
+  "WWAAAAAAC",
+  "WWAAAAAAC",
+  "WAAAAAACC",
+  "FFFFFFCCC",
+  "FFFFFFFCC"
+ ],
+ "objects": [
+  "SCT...LS.",
+  "R.C.RR..K",
+  ".K..RR.K.",
+  "T.K...C.S",
+  "C..C.C.L.",
+  "K.C.C.C.T",
+  ".L.C.C.C.",
+  "L.RR.T.TC",
+  ".CRRS...S"
+ ],
+ "areaInfo": {
+  "D": {
+   "name": "Dressing Rooms",
+   "the": "the Dressing Rooms",
+   "where": "in the Dressing Rooms",
+   "colour": "#f7b3c2",
+   "label": [
+    1.5,
+    2
+   ],
+   "star": true
+  },
+  "T": {
+   "name": "Stage",
+   "the": "the Stage",
+   "where": "on the Stage",
+   "colour": "#e9b872",
+   "label": [
+    4.5,
+    4
+   ],
+   "star": true
+  },
+  "P": {
+   "name": "Props Store",
+   "the": "the Props Store",
+   "where": "in the Props Store",
+   "colour": "#c9c3bd",
+   "label": [
+    8,
+    4
+   ]
+  },
+  "W": {
+   "name": "Workshop",
+   "the": "the Workshop",
+   "where": "in the Workshop",
+   "colour": "#a9cfd6",
+   "label": [
+    1,
+    6
+   ]
+  },
+  "A": {
+   "name": "Auditorium",
+   "the": "the Auditorium",
+   "where": "in the Auditorium",
+   "colour": "#dd8f86",
+   "label": [
+    4.5,
+    7
+   ]
+  },
+  "C": {
+   "name": "Café",
+   "the": "the Café",
+   "where": "in the Café",
+   "colour": "#f6e08c",
+   "label": [
+    8,
+    9
+   ]
+  },
+  "F": {
+   "name": "Foyer",
+   "the": "the Foyer",
+   "where": "in the Foyer",
+   "colour": "#cbb7e6",
+   "label": [
+    3,
+    9
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Agnes",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#7a3b1d",
+    "style": "long"
+   },
+   "clue": {
+    "type": "near",
+    "object": "T"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Boris",
+   "she": false,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#222222",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "aloneWith",
+    "who": "F"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Clara",
+   "she": true,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#d9d3cf",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "onlyNear",
+    "object": "S"
+   }
+  },
+  {
+   "id": "D",
+   "name": "Dario",
+   "she": false,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#3a2013",
+    "style": "short"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "V",
+    "by": 1
+   }
+  },
+  {
+   "id": "E",
+   "name": "Elise",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#e0a63a",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "T"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Felix",
+   "she": false,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#b5532a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "row",
+    "edge": "last"
+   }
+  },
+  {
+   "id": "G",
+   "name": "Greta",
+   "she": true,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "aloneWith",
+    "who": "H"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Hugo",
+   "she": false,
+   "look": {
+    "coat": "#222222",
+    "hair": "#c9c9c9",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "B",
+    "by": 4
+   }
+  },
+  {
+   "id": "V",
+   "name": "Victor",
+   "she": false,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#111111",
+    "style": "short"
+   },
+   "clue": {
+    "type": "victim"
+   }
+  }
+ ],
+ "answer": {
+  "A": 11,
+  "B": 64,
+  "C": 26,
+  "D": 36,
+  "E": 3,
+  "F": 78,
+  "G": 52,
+  "H": 59,
+  "V": 31
+ },
+ "hints": [
+  "Agnes is an artist, so her table is seen from a starred area. That leaves row 1 column 2 and row 2 column 3. The first is also next to a shelf, and only Clara was next to a shelf. Agnes: row 2, column 3.",
+  "Felix is in the last row and not next to a shelf, which rules out the only free Café square there. So he is in the Foyer, and Boris is with him. Boris must be in row 8, at column 2 or 4 (column 5 is next to a shelf, column 3 is taken by Agnes).",
+  "Elise can be at row 1 column 4 or row 4 column 7. Suppose Boris were in column 4. Elise would be in row 4, so only Clara could fill row 1 and only Victor could fill row 3. Dario would then be in row 4 as well, with Elise. Impossible. Boris: row 8, column 2.",
+  "Hugo is four columns east, in column 6. He cannot be on the Stage, because Elise is there and he was alone with Greta. In column 6 that leaves only Auditorium squares, so he and Greta are there with nobody else.",
+  "Row 3 needs Clara or Victor. If it were Victor, Dario would be in row 4, Elise in row 1, and Clara would have no shelf left. So it is Clara: row 3, column 9.",
+  "Only Elise can now fill row 1. Elise: row 1, column 4.",
+  "Greta and Hugo are in the Auditorium, below row 4, so row 4 is Victor or Dario. Dario cannot be there, because Victor would need row 3. So Victor is in row 4 and Dario in row 5. The Auditorium is closed to Dario and column 9 is taken, so he is in the Workshop. Dario: row 5, column 1.",
+  "Columns 1 and 2 are taken, so Felix: row 9, column 7. In row 4 that leaves Victor only column 5. Victor: row 4, column 5.",
+  "Greta gets the last column, 8, where only row 6 is in the Auditorium. Greta: row 6, column 8. Hugo: row 7, column 6.",
+  "Victor was on the Stage, and the only other person there was Elise. Elise is the murderer."
+ ]
+}

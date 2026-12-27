@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { board, clueText, murderer, solve } from '../src/engine.js';
+const dir = new URL('../puzzles/', import.meta.url), read = async f => JSON.parse(await readFile(new URL(f, dir)));
+const index = await read('index.json');
+test('every puzzle file is listed', async () => {
+  const files = (await readdir(dir)).filter(f => f !== 'index.json').map(f => f.replace('.json', '')).sort();
+  assert.deepEqual(index.map(x => x.id).sort(), files);
+});
+for (const { id, title } of index) {
+  const p = await read(`${id}.json`), b = board(p);
+  test(`${id}: the plan is well formed`, () => {
+    assert.equal(p.id, id); assert.equal(p.title, title); assert.equal(p.people.length, b.n);
+    for (const g of [p.areas, p.objects]) { assert.equal(g.length, b.n); g.forEach(r => assert.equal(r.length, b.n)); }
+    p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) was .+\.$/));
+  });
+  test(`${id}: exactly one solution, and it is the stored answer`, () => assert.deepEqual(solve(p, { limit: 2 }), [p.answer].map(a => ({ ...a }))));
+  test(`${id}: the house rule is needed`, () => assert.ok(solve(p, { limit: 2, houseRule: false }).length > 1));
+  test(`${id}: there is one murderer`, () => assert.ok(murderer(p)));
+}
+test('first case: 53 solutions without the house rule', async () => {
+  assert.equal(solve(await read('grand-theatre-1.json'), { houseRule: false }).length, 53);
+});
