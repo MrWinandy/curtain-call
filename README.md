@@ -27,12 +27,14 @@ npm run new-case -- grand-theatre-1 grand-theatre-3 "Final night at the Grand Th
 npm test
 ```
 
-This keeps the floor plan and cast of `grand-theatre-1` and finds new positions and clues. The last number is a seed: change it to get another case. Generated cases have one solution, but nobody has judged how hard they are, and their hints only reveal positions. Write reasoning into `hints` to improve them.
+This keeps the floor plan, cast and house rule of `grand-theatre-1` and finds new positions and clues. The last number is a seed: change it to get another case. Generated cases have one solution, but nobody has judged how hard they are, and their hints only reveal positions. Write reasoning into `hints` to improve them.
 
 For a new floor plan, copy a file in `puzzles/`, edit it, and add it to `puzzles/index.json`.
 
 - `areas`: one letter per square, matching `areaInfo`
-- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant
+- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `~` water (use `~` in `areas` too)
+- `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it"
+- `marks`: optional words on the plan, each as text, x and y
 - `answer`: row times grid size plus column, both counted from 0
 
 ## Where things are

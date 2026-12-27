@@ -13,6 +13,7 @@ A murder logic puzzle for the browser: plain HTML, CSS and JavaScript modules, n
 
 - Run `npm test` before each push. A push to `main` publishes the site.
 - Keep rules and clue wording in `src/engine.js`, screen code in `src/app.js`, drawings in `src/art.js`.
+- House rules are checked in `src/engine.js` too, chosen by `ruleType` in the puzzle file. A new one needs its logic in `solve` and in `keepsHouseRule`.
 - A new clue type needs both its wording (`clueText`) and its logic (`rules`) in `src/engine.js`, and an entry in `tools/generate.mjs` if generated cases should use it.
 - A new file the game loads must be added to the lists in `sw.js` and, if it is outside the copied folders, in `.github/workflows/pages.yml`.
 - Progress is saved under `case:<id>`, so do not rename the id of a published case.
@@ -24,6 +25,8 @@ Judged by working each case through by hand and with a solver that only uses hum
 
 - `grand-theatre-1`: hard. Direct deductions leave 69 possible squares across the nine people, so the first "suppose" comes early, on an open board.
 - `grand-theatre-2`: medium. The key is that Greta, Agnes and Elise fill columns 1, 6 and 7. Direct deductions then leave 25 possible squares, and one "suppose" step settles it.
+
+- `marigold-1`: hard, matched to `grand-theatre-1`. Direct deductions place one person and leave 64 possible squares, against one person and 68 squares for the first case. Both need one "suppose" step with full deductions, or two with simple ones.
 
 ## Known gaps
 

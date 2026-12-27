@@ -15,13 +15,14 @@ const remember = () => { past.push(JSON.stringify(state)); if (past.length > 200
 const person = id => p.people.find(x => x.id === id);
 
 function drawMap() {
-  const n = b.n, S = 60, at = (r, c) => p.areas[r]?.[c];
+  const n = b.n, S = 60, at = (r, c) => { const a = p.areas[r]?.[c]; return a === '~' ? undefined : a; }; // water is outside every area
   const rug = (r, c, r2, c2) => p.objects[r2]?.[c2] === 'R' && at(r2, c2) === at(r, c);
   let floor = '', things = '', walls = '';
   for (let r = 0; r <= n; r++) for (let c = 0; c <= n; c++) {
     if (c < n && at(r, c) !== at(r - 1, c)) walls += `M${c * S} ${r * S}h${S}`;
     if (r < n && at(r, c) !== at(r, c - 1)) walls += `M${c * S} ${r * S}v${S}`;
     if (r === n || c === n) continue;
+    if (!at(r, c)) { floor += `<g transform="translate(${c * S} ${r * S})">${OBJECT_ART['~']}</g>`; continue; }
     floor += `<rect x="${c * S}" y="${r * S}" width="${S}" height="${S}" fill="${p.areaInfo[at(r, c)].colour}" stroke="#2d0a1444"/>`;
     const o = p.objects[r][c];
     if (o === 'R') {
@@ -31,6 +32,11 @@ function drawMap() {
     } else if (o !== '.') things += `<g transform="translate(${c * S} ${r * S})">${OBJECT_ART[o]}</g>`;
   }
   let text = '';
+  if (p.ruleType === 'balance') { // the middle column belongs to neither side
+    const x = (n - 1) / 2 * S;
+    text += `<path d="M${x} 0v${n * S}M${x + S} 0v${n * S}" stroke="#74102a" stroke-width="4" stroke-dasharray="4 11" stroke-linecap="round"/>`;
+  }
+  for (const [t, x, y] of p.marks || []) text += `<text x="${x * S}" y="${y * S}" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">${t}</text>`;
   for (const a of Object.values(p.areaInfo)) {
     const t = (a.star ? '★ ' : '') + a.name, w = t.length * 9.2 + 14, [x, y] = a.label;
     text += `<rect x="${x * S - w / 2}" y="${y * S - 21}" width="${w}" height="21" rx="6" fill="#fff" stroke="#2d0a14" stroke-width="2"/><text x="${x * S}" y="${y * S - 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#2d0a14">${t}</text>`;

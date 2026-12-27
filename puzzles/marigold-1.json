@@ -1,0 +1,274 @@
+{
+ "id": "marigold-1",
+ "title": "Final bow aboard the Marigold",
+ "intro": "Rufus the card sharp has played his last hand aboard the showboat Marigold. Work out where all nine people stood. Whoever was alone in an area with him is the murderer.",
+ "rule": "the captain keeps the boat level. There were exactly as many crew, marked with a ★, on the port side (columns 1 to 4) as on the starboard side (columns 6 to 9). Column 5 is the keel and counts for neither side. Other people could be anywhere.",
+ "ruleType": "balance",
+ "areas": [
+  "~~~FFF~~~",
+  "~FFFFFFF~",
+  "CCFFWWFSS",
+  "CCCWWWSSS",
+  "CCTTTTTSS",
+  "CCTTTTTSS",
+  "GGTTTTTEE",
+  "GGGTTEEEE",
+  "~GGGEEEE~"
+ ],
+ "objects": [
+  "~~~.C.~~~",
+  "~B..R..K~",
+  "SC.K.C.TS",
+  "..CT.S..C",
+  "R.C.C.C.L",
+  "RK.C.C.T.",
+  "T..RRR.KB",
+  ".CS..B.C.",
+  "~T.L.K.C~"
+ ],
+ "marks": [
+  [
+   "Port",
+   1.5,
+   0.65
+  ],
+  [
+   "Starboard",
+   7.5,
+   0.65
+  ]
+ ],
+ "areaInfo": {
+  "F": {
+   "name": "Foredeck",
+   "the": "the Foredeck",
+   "where": "on the Foredeck",
+   "colour": "#e9c58f",
+   "label": [
+    5,
+    2
+   ]
+  },
+  "C": {
+   "name": "Cabins",
+   "the": "the Cabins",
+   "where": "in the Cabins",
+   "colour": "#f7b3c2",
+   "label": [
+    1,
+    6
+   ]
+  },
+  "W": {
+   "name": "Wheelhouse",
+   "the": "the Wheelhouse",
+   "where": "in the Wheelhouse",
+   "colour": "#a9cfd6",
+   "label": [
+    5,
+    4
+   ]
+  },
+  "S": {
+   "name": "Saloon",
+   "the": "the Saloon",
+   "where": "in the Saloon",
+   "colour": "#f6e08c",
+   "label": [
+    8,
+    6
+   ]
+  },
+  "T": {
+   "name": "Theatre",
+   "the": "the Theatre",
+   "where": "in the Theatre",
+   "colour": "#dd8f86",
+   "label": [
+    4.5,
+    7
+   ]
+  },
+  "G": {
+   "name": "Galley",
+   "the": "the Galley",
+   "where": "in the Galley",
+   "colour": "#b9d8a8",
+   "label": [
+    0.8,
+    8
+   ]
+  },
+  "E": {
+   "name": "Engine Room",
+   "the": "the Engine Room",
+   "where": "in the Engine Room",
+   "colour": "#c9c3bd",
+   "label": [
+    6.3,
+    9
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "H",
+   "name": "Hattie",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#7a3b1d",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "diagonal",
+    "who": "J"
+   }
+  },
+  {
+   "id": "J",
+   "name": "Jonah",
+   "she": false,
+   "star": true,
+   "look": {
+    "coat": "#1f3f66",
+    "hair": "#c9c9c9",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "R",
+    "by": 3
+   }
+  },
+  {
+   "id": "L",
+   "name": "Lottie",
+   "she": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#e0a63a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "N",
+    "by": -4
+   }
+  },
+  {
+   "id": "M",
+   "name": "Magnus",
+   "she": false,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#3a2013",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "W"
+   }
+  },
+  {
+   "id": "N",
+   "name": "Nell",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#b5532a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "onlyOn",
+    "object": "C"
+   }
+  },
+  {
+   "id": "O",
+   "name": "Otis",
+   "she": false,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#222222",
+    "style": "short"
+   },
+   "clue": {
+    "type": "column",
+    "edge": "first"
+   }
+  },
+  {
+   "id": "P",
+   "name": "Pearl",
+   "she": true,
+   "look": {
+    "coat": "#d9d3cf",
+    "hair": "#1d1a2b",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "N",
+    "by": -3
+   }
+  },
+  {
+   "id": "Q",
+   "name": "Quincy",
+   "she": false,
+   "star": true,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#b5532a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "O",
+    "by": 1
+   }
+  },
+  {
+   "id": "R",
+   "name": "Rufus",
+   "she": false,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#6b4a2a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "victim"
+   }
+  }
+ ],
+ "answer": {
+  "H": 11,
+  "J": 71,
+  "L": 39,
+  "M": 22,
+  "N": 79,
+  "O": 27,
+  "P": 51,
+  "Q": 55,
+  "R": 5
+ },
+ "hints": [
+  "Magnus was in a corner of the Wheelhouse. A table and a shelf fill its two corners in row 4, and row 3, column 6 is a chair, which only Nell used. Magnus: row 3, column 5.",
+  "Otis was in column 1, so Quincy was in column 2, on the port side. There are four crew. With one of them on the keel, the other three could not be split evenly, so no crew member was in column 5.",
+  "Nell was on a chair, at least four rows down, because Lottie was four rows north of her. She was not in row 6 or 7, because Pearl or Lottie would then need row 3, which Magnus has. Column 2 is taken and column 5 is closed to crew. That leaves Nell four chairs: row 5 column 3, row 5 column 7, row 8 column 8 and row 9 column 8.",
+  "Columns 1, 2 and 5 are taken, and Jonah was three columns east of Rufus. So Rufus was in column 3, 4 or 6, and Jonah in column 6, 7 or 9. Jonah was on the starboard side and Quincy on the port side, so Hattie and Nell were on opposite sides.",
+  "Suppose Nell was at row 5, column 7. Hattie would be on the port side, Lottie in row 1 and Pearl in row 2. Who could fill column 8? Not Jonah or Rufus, by the last hint. Not Lottie or Pearl, because water and a crate block it. Impossible.",
+  "Suppose Nell was at row 5, column 3. Lottie would again be in row 1 and Pearl in row 2, so neither could be in column 8 or 9. Only Hattie and Jonah could fill those two, so Jonah would be in column 9 and Hattie in column 8. There, row 4 is her only free square that is not a chair. Jonah would then need row 3 or 5 to share her diagonal, but a shelf and a plant block them. Impossible. So Nell was in column 8, in row 8 or 9.",
+  "Nell was on the starboard side, so Hattie was on the port side, in column 3 or 4. Suppose Jonah was not in column 9. Only Lottie or Pearl could fill it, and only Pearl in row 6 fits, with Nell in row 9 and Lottie in row 5. With Jonah in column 6, Lottie would be in column 7, on a chair. With Jonah in column 7, Hattie would be in column 3, in row 2 or 7. Jonah, four columns away, would need to be four rows away: row 6 or row 3, both taken. Impossible. So Jonah was in column 9 and Rufus in column 6.",
+  "Columns 3, 4 and 7 are left for Hattie, Lottie and Pearl. Whether Nell was in row 8 or 9, Lottie or Pearl was in row 5. The squares there in columns 3 and 7 are chairs, so that person was in column 4. That puts Hattie, on the port side, in column 3.",
+  "Hattie and Jonah were six columns apart, so they were six rows apart too. In column 9 Jonah could only use row 6 or 8, and only row 8 leaves Hattie a square. Jonah: row 8, column 9. Hattie: row 2, column 3.",
+  "Row 8 is taken, so Nell: row 9, column 8. Lottie was four rows north of her, in column 4. Lottie: row 5, column 4. Pearl gets column 7. Pearl: row 6, column 7.",
+  "Rows 1, 4 and 7 are left for Otis, Quincy and Rufus. Row 1 is water in columns 1 and 2. Rufus: row 1, column 6. A table blocks row 7, column 1. Otis: row 4, column 1. Quincy: row 7, column 2.",
+  "Rufus was on the Foredeck, and the only other person there was Hattie. Hattie is the murderer."
+ ]
+}

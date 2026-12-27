@@ -1,5 +1,5 @@
 // Puzzle rules, with no screen code: used by the game, the tests and the generator.
-export const OBJECTS = { T: 'table', S: 'shelf', K: 'crate', L: 'plant' }; // blocked squares
+export const OBJECTS = { T: 'table', S: 'shelf', K: 'crate', L: 'plant', B: 'barrel' }; // blocked squares
 const SEAT = { C: 'chair', R: 'rug' }; // squares a person may use, besides '.'
 
 export function board(p) {
@@ -54,7 +54,7 @@ function rules(p, b, houseRule) {
     const others = ids.filter(x => x !== id);
     const only = f => { one.push([id, f]); others.forEach(o => one.push([o, i => !f(i)])); };
     const apart = list => list.forEach(o => two.push([id, o, (i, j) => b.area(i) !== b.area(j)]));
-    if (houseRule && star) one.push([id, i => !!p.areaInfo[b.area(i)].star]);
+    if (houseRule && star && p.ruleType !== 'balance') one.push([id, i => !!p.areaInfo[b.area(i)].star]);
     const edge = c.edge === 'first' ? 0 : b.n - 1;
     ({
       victim() {},
@@ -78,6 +78,20 @@ function rules(p, b, houseRule) {
   return { one, two };
 }
 
+// 'balance' house rule: as many starred people west of the middle column as east of it.
+// Returns how far apart the two sides are, for the people placed so far.
+function tilt(p, b, at) {
+  const middle = (b.n - 1) / 2;
+  return Math.abs(p.people.filter(x => x.star && at[x.id] !== undefined).reduce((t, x) => t + Math.sign(b.col(at[x.id]) - middle), 0));
+}
+
+/** Does a complete arrangement respect the house rule? */
+export function keepsHouseRule(p, at) {
+  const b = board(p);
+  if (p.ruleType === 'balance') return tilt(p, b, at) === 0;
+  return p.people.every(x => !x.star || p.areaInfo[b.area(at[x.id])].star);
+}
+
 /** Every solution, up to `limit`, as { personId: squareIndex }. */
 export function solve(p, { limit = Infinity, houseRule = true } = {}) {
   const b = board(p), { one, two } = rules(p, b, houseRule), found = [];
@@ -93,6 +107,7 @@ export function solve(p, { limit = Infinity, houseRule = true } = {}) {
       const mates = ids.filter(x => x !== victim && at[x] !== undefined && b.area(at[x]) === b.area(at[victim])).length;
       if (mates > 1 || (!todo.length && mates !== 1)) return;
     }
+    if (houseRule && p.ruleType === 'balance' && tilt(p, b, at) > p.people.filter(x => x.star && at[x.id] === undefined).length) return;
     if (!todo.length) { found.push(at); return; }
     // each unused row and column still needs somebody
     const rs = new Set(Object.values(at).map(b.row)), cs = new Set(Object.values(at).map(b.col));

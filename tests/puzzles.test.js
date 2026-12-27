@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { board, clueText, murderer, solve } from '../src/engine.js';
+import { board, clueText, keepsHouseRule, murderer, solve } from '../src/engine.js';
 const dir = new URL('../puzzles/', import.meta.url), read = async f => JSON.parse(await readFile(new URL(f, dir)));
 const index = await read('index.json');
 test('every puzzle file is listed', async () => {
@@ -17,6 +17,10 @@ for (const { id, title } of index) {
   });
   test(`${id}: exactly one solution, and it is the stored answer`, () => assert.deepEqual(solve(p, { limit: 2 }), [p.answer].map(a => ({ ...a }))));
   test(`${id}: the house rule is needed`, () => assert.ok(solve(p, { limit: 2, houseRule: false }).length > 1));
+  test(`${id}: the answer respects the house rule, and other arrangements break it`, () => {
+    assert.ok(keepsHouseRule(p, p.answer));
+    assert.equal(solve(p, { houseRule: false }).filter(a => keepsHouseRule(p, a)).length, 1);
+  });
   test(`${id}: there is one murderer`, () => assert.ok(murderer(p)));
   if (p.hints.length) test(`${id}: the hints place everyone correctly and name the murderer`, () => {
     const placed = {};
