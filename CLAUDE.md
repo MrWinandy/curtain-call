@@ -25,8 +25,7 @@ Judged by working each case through by hand and with a solver that only uses hum
 
 - `grand-theatre-1`: hard. Direct deductions leave 69 possible squares across the nine people, so the first "suppose" comes early, on an open board.
 - `grand-theatre-2`: medium. The key is that Greta, Agnes and Elise fill columns 1, 6 and 7. Direct deductions then leave 25 possible squares, and one "suppose" step settles it.
-
-- `marigold-1`: hard, matched to `grand-theatre-1`. Direct deductions place one person and leave 64 possible squares, against one person and 68 squares for the first case. Both need one "suppose" step with full deductions, or two with simple ones.
+- `marigold-1`: meant to match `grand-theatre-1`. Its first version, never published, matched on squares left (64 against 68) but Jeff found it much harder. So squares left is a poor measure. Counting the cases a player must try, using only simple deductions, showed the gap: 9 for `grand-theatre-1`, more than 40 for that version. The current version has 9.
 
 ## Known gaps
 
