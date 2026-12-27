@@ -30,6 +30,7 @@ button[aria-pressed=true]{background:var(--gold)}
 #ppl .vic{grid-column:1/-1;background:#e0213f;color:#fff}#ppl .vic[aria-pressed=true]{background:var(--gold);color:var(--ink)}
 #ppl .in strong::after{content:' (placed)';font-size:13px;font-weight:700}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}label{display:flex;gap:8px;align-items:center;min-height:44px}input{width:20px;height:20px;accent-color:var(--gold)}
+#claims:empty{display:none}#claims{margin:0 0 10px}#ppl .lie span{text-decoration:line-through}#ppl .lie strong{display:inline-block;width:100%}
 #msg{min-height:50px;margin-top:10px;font-weight:700;color:var(--gold)}
 @media(max-width:640px){.play{grid-template-columns:1fr}}@media(max-width:860px) and (min-width:641px){#ppl{grid-template-columns:1fr}}
 

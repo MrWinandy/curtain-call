@@ -32,8 +32,8 @@ This keeps the floor plan, cast and house rule of `grand-theatre-1` and finds ne
 For a new floor plan, copy a file in `puzzles/`, edit it, and add it to `puzzles/index.json`.
 
 - `areas`: one letter per square, matching `areaInfo`
-- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `~` water (use `~` in `areas` too)
-- `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it"
+- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `M` mirror, `N` microphone, `~` water (use `~` in `areas` too)
+- `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it", or `liar` for "one starred person's statement is false, and that person is the murderer"
 - `marks`: optional words on the plan, each as text, x and y
 - `answer`: row times grid size plus column, both counted from 0
 

@@ -13,7 +13,7 @@ for (const { id, title } of index) {
   test(`${id}: the plan is well formed`, () => {
     assert.equal(p.id, id); assert.equal(p.title, title); assert.equal(p.people.length, b.n);
     for (const g of [p.areas, p.objects]) { assert.equal(g.length, b.n); g.forEach(r => assert.equal(r.length, b.n)); }
-    p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) was .+\.$/));
+    p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) (was|claims s?he was) .+\.$/));
   });
   test(`${id}: exactly one solution, and it is the stored answer`, () => assert.deepEqual(solve(p, { limit: 2 }), [p.answer].map(a => ({ ...a }))));
   test(`${id}: the house rule is needed`, () => assert.ok(solve(p, { limit: 2, houseRule: false }).length > 1));

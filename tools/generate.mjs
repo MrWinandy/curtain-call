@@ -13,14 +13,15 @@ const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | 
 const pick = a => a[Math.floor(rnd() * a.length)];
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ids = p.people.map(x => x.id), victim = p.people.find(x => x.victim).id;
+const liars = p.ruleType === 'liar'; // starred people make statements, and the murderer's is false
 
 function scene() {
   for (;;) {
     const cells = shuffle(ids).map((_, r) => r), cols = shuffle(cells), at = shuffle(cells.map(r => r * b.n + cols[r]));
     if (!at.every(b.open)) continue;
     const a = Object.fromEntries(ids.map((x, k) => [x, at[k]]));
-    if (!keepsHouseRule(p, a)) continue;
     if (ids.filter(x => b.area(a[x]) === b.area(a[victim])).length !== 2) continue;
+    if (liars ? !p.people.find(x => x.id === murderer(p, a).id).star : !keepsHouseRule(p, a)) continue;
     return a;
   }
 }
@@ -43,11 +44,23 @@ function trueClues(id, a) {
   }
   return out;
 }
+const CLAIMS = ['area', 'corner', 'inner', 'on', 'near', 'row', 'column', 'side', 'diagonal']; // their opposite is easy to use
+function claims(id, a) { // true statements, or false ones for the murderer
+  const good = trueClues(id, a).map(c => c.type === 'onlyOn' ? { ...c, type: 'on' } : c.type === 'onlyNear' ? { ...c, type: 'near' } : c).filter(c => CLAIMS.includes(c.type));
+  if (murderer(p, a).id !== id) return good;
+  const has = o => p.objects.some(r => r.includes(o)), others = ids.filter(x => x !== id), true_ = new Set(good.map(c => JSON.stringify(c)));
+  return [
+    ...Object.keys(p.areaInfo).flatMap(area => [{ type: 'area', area }, { type: 'corner', area }]), { type: 'inner' },
+    ...['C', 'R'].filter(has).map(object => ({ type: 'on', object })), ...Object.keys(OBJECTS).filter(has).map(object => ({ type: 'near', object })),
+    ...['first', 'last'].flatMap(edge => [{ type: 'row', edge }, { type: 'column', edge }]),
+    ...others.flatMap(who => [{ type: 'side', who, side: 'east' }, { type: 'side', who, side: 'west' }, { type: 'diagonal', who }]),
+  ].filter(c => !true_.has(JSON.stringify(c)));
+}
 const varied = q => { const n = {}; for (const x of q.people) n[x.clue.type] = (n[x.clue.type] || 0) + 1; return Object.keys(n).length >= 6 && Math.max(...Object.values(n)) <= 2; };
 const choose = list => { const type = pick([...new Set(list.map(c => c.type))]); return pick(list.filter(c => c.type === type)); };
 const end = Date.now() + 5 * 60e3;
 while (Date.now() < end) {
-  const answer = scene(), pool = Object.fromEntries(ids.filter(x => x !== victim).map(x => [x, trueClues(x, answer)]));
+  const answer = scene(), pool = Object.fromEntries(ids.filter(x => x !== victim).map(x => [x, (liars && p.people.find(y => y.id === x).star ? claims : trueClues)(x, answer)]));
   const deal = pre => ({ ...p, people: p.people.map(x => x.victim ? x : { ...x, clue: pre(x) }) });
   let q; do q = deal(x => choose(pool[x.id])); while (!varied(q));
   let size = solve(q, { limit: 30 }).length;

@@ -1,5 +1,5 @@
 // Puzzle rules, with no screen code: used by the game, the tests and the generator.
-export const OBJECTS = { T: 'table', S: 'shelf', K: 'crate', L: 'plant', B: 'barrel' }; // blocked squares
+export const OBJECTS = { T: 'table', S: 'shelf', K: 'crate', L: 'plant', B: 'barrel', M: 'mirror', N: 'microphone' }; // blocked squares
 const SEAT = { C: 'chair', R: 'rug' }; // squares a person may use, besides '.'
 
 export function board(p) {
@@ -44,17 +44,20 @@ export function clueText(p, person) {
     side: () => `${c.side} of ${name(c.who)}`,
     diagonal: () => `on the same diagonal as ${name(c.who)}`,
   }[c.type]();
-  return `${person.she ? 'She' : 'He'} was ${say}.`;
+  const they = person.she ? 'she' : 'he', They = person.she ? 'She' : 'He';
+  return p.ruleType === 'liar' && person.star ? `${They} claims ${they} was ${say}.` : `${They} was ${say}.`;
 }
 
 // one: tests on one person's square. two: tests on a pair of squares.
-function rules(p, b, houseRule) {
+// liar: the person whose statement is false, in cases with the 'liar' house rule.
+function rules(p, b, houseRule, liar) {
   const one = [], two = [], ids = p.people.map(x => x.id);
   for (const { id, star, clue: c } of p.people) {
     const others = ids.filter(x => x !== id);
     const only = f => { one.push([id, f]); others.forEach(o => one.push([o, i => !f(i)])); };
     const apart = list => list.forEach(o => two.push([id, o, (i, j) => b.area(i) !== b.area(j)]));
-    if (houseRule && star && p.ruleType !== 'balance') one.push([id, i => !!p.areaInfo[b.area(i)].star]);
+    if (houseRule && star && !p.ruleType) one.push([id, i => !!p.areaInfo[b.area(i)].star]);
+    const before = [one.length, two.length];
     const edge = c.edge === 'first' ? 0 : b.n - 1;
     ({
       victim() {},
@@ -74,8 +77,23 @@ function rules(p, b, houseRule) {
       side() { two.push([id, c.who, (i, j) => c.side === 'east' ? b.col(i) > b.col(j) : b.col(i) < b.col(j)]); },
       diagonal() { two.push([id, c.who, (i, j) => Math.abs(b.row(i) - b.row(j)) === Math.abs(b.col(i) - b.col(j))]); },
     })[c.type]();
+    if (id !== liar) continue;
+    const lie = [one.splice(before[0]), two.splice(before[1])];
+    if (lie.flat().length !== 1) throw new Error(`A "${c.type}" clue cannot be a lie: its opposite is not a single test.`);
+    lie[0].forEach(([w, f]) => one.push([w, i => !f(i)]));
+    lie[1].forEach(([w, o, f]) => two.push([w, o, (i, j) => !f(i, j)]));
+  }
+  if (houseRule && liar) { // the liar is the murderer, so nobody else was with the victim
+    const victim = p.people.find(x => x.victim).id;
+    for (const o of ids) if (o !== victim) two.push([o, victim, (i, j) => (b.area(i) === b.area(j)) === (o === liar)]);
   }
   return { one, two };
+}
+
+// 'liar' house rule: is this person's statement false in a complete arrangement?
+function lied(p, b, person, at) {
+  const { one, two } = rules({ ...p, people: [person] }, b, false);
+  return !(one.every(([w, f]) => f(at[w])) && two.every(([w, o, f]) => f(at[w], at[o])));
 }
 
 // 'balance' house rule: as many starred people west of the middle column as east of it.
@@ -89,12 +107,18 @@ function tilt(p, b, at) {
 export function keepsHouseRule(p, at) {
   const b = board(p);
   if (p.ruleType === 'balance') return tilt(p, b, at) === 0;
+  if (p.ruleType === 'liar') {
+    const liars = p.people.filter(x => x.star && lied(p, b, x, at));
+    return liars.length === 1 && liars[0].id === murderer(p, at).id;
+  }
   return p.people.every(x => !x.star || p.areaInfo[b.area(at[x.id])].star);
 }
 
 /** Every solution, up to `limit`, as { personId: squareIndex }. */
-export function solve(p, { limit = Infinity, houseRule = true } = {}) {
-  const b = board(p), { one, two } = rules(p, b, houseRule), found = [];
+export function solve(p, { limit = Infinity, houseRule = true, liar } = {}) {
+  if (p.ruleType === 'liar' && !liar) // one starred person lied: try each in turn
+    return p.people.filter(x => x.star).flatMap(x => solve(p, { limit, houseRule, liar: x.id })).slice(0, limit);
+  const b = board(p), { one, two } = rules(p, b, houseRule, liar), found = [];
   const victim = p.people.find(x => x.victim).id, ids = p.people.map(x => x.id);
   const start = Object.fromEntries(ids.map(id => [id, b.cells.filter(i => one.every(([w, f]) => w !== id || f(i)))]));
   const links = Object.fromEntries(ids.map(id => [id, two.flatMap(([a, c, f]) =>
