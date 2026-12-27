@@ -18,7 +18,13 @@ A murder logic puzzle for the browser: plain HTML, CSS and JavaScript modules, n
 - Progress is saved under `case:<id>`, so do not rename the id of a published case.
 - Check changes at phone width (375 px) as well as on desktop.
 
+## Difficulty of the cases
+
+Judged by working each case through by hand and with a solver that only uses human steps. No player has timed them yet, and the game does not show a difficulty.
+
+- `grand-theatre-1`: hard. Direct deductions leave 69 possible squares across the nine people, so the first "suppose" comes early, on an open board.
+- `grand-theatre-2`: medium. The key is that Greta, Agnes and Elise fill columns 1, 6 and 7. Direct deductions then leave 25 possible squares, and one "suppose" step settles it.
+
 ## Known gaps
 
-- `grand-theatre-2` was generated: its difficulty is unjudged and its hints only reveal positions.
 - The project has no licence yet.
