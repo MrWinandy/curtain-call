@@ -1,0 +1,270 @@
+{
+ "id": "meridian-1",
+ "title": "Lights out at the Hotel Meridian",
+ "intro": "Vernon the blackmailer checked in for the weekend and will not be checking out. At ten o'clock the lights failed, and when they came back he was dead. Work out where all nine people stood after the blackout. Whoever was alone in an area with him then is the murderer.",
+ "rule": "during the blackout, exactly two of the staff, marked with a ★, changed places. Each took the other's square, and nobody else moved. Some clues are about the time before, some about the time after. A clue with no time was true all evening.",
+ "ruleType": "swap",
+ "event": "the blackout",
+ "areas": [
+  "KKKDDDDRR",
+  "KKKDDDDRR",
+  "KKDDDDDRR",
+  "KKLLLDRRR",
+  "BBLLLLLSS",
+  "BBBLLLLSS",
+  "BBBBLLSSS",
+  "BBBBTTSSS",
+  "BBBTTTTSS"
+ ],
+ "objects": [
+  "T.S.C.LS.",
+  ".K.CTC..C",
+  ".S..C..RS",
+  "B..R.T.R.",
+  ".C.RR.K.L",
+  "C.T..C.R.",
+  ".R.CL..CT",
+  ".RC...S..",
+  "L..KC.B.C"
+ ],
+ "areaInfo": {
+  "K": {
+   "name": "Kitchen",
+   "the": "the Kitchen",
+   "where": "in the Kitchen",
+   "colour": "#b9d8a8",
+   "label": [
+    1.5,
+    2
+   ]
+  },
+  "D": {
+   "name": "Dining Room",
+   "the": "the Dining Room",
+   "where": "in the Dining Room",
+   "colour": "#f6e08c",
+   "label": [
+    5,
+    3
+   ]
+  },
+  "R": {
+   "name": "Library",
+   "the": "the Library",
+   "where": "in the Library",
+   "colour": "#cbb7e6",
+   "label": [
+    8,
+    3
+   ]
+  },
+  "L": {
+   "name": "Lobby",
+   "the": "the Lobby",
+   "where": "in the Lobby",
+   "colour": "#e9b872",
+   "label": [
+    4.5,
+    6
+   ]
+  },
+  "B": {
+   "name": "Ballroom",
+   "the": "the Ballroom",
+   "where": "in the Ballroom",
+   "colour": "#dd8f86",
+   "label": [
+    1.5,
+    8
+   ]
+  },
+  "T": {
+   "name": "Terrace",
+   "the": "the Terrace",
+   "where": "on the Terrace",
+   "colour": "#a9cfd6",
+   "label": [
+    5,
+    9
+   ]
+  },
+  "S": {
+   "name": "Royal Suite",
+   "the": "the Royal Suite",
+   "where": "in the Royal Suite",
+   "colour": "#f7b3c2",
+   "label": [
+    8,
+    7
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Ada",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#7a3b1d",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "onlyNear",
+    "object": "S",
+    "when": "before"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Basil",
+   "she": false,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#c9c9c9",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "E",
+    "by": 2
+   }
+  },
+  {
+   "id": "C",
+   "name": "Cora",
+   "she": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "near",
+    "object": "B"
+   }
+  },
+  {
+   "id": "D",
+   "name": "Desmond",
+   "she": false,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#3a2013",
+    "style": "short"
+   },
+   "clue": {
+    "type": "aloneWith",
+    "who": "F",
+    "when": "after"
+   }
+  },
+  {
+   "id": "E",
+   "name": "Edith",
+   "she": true,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#d9d3cf",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "S"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Fergus",
+   "she": false,
+   "star": true,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#b5532a",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "row",
+    "edge": "first",
+    "when": "before"
+   }
+  },
+  {
+   "id": "G",
+   "name": "Gloria",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#e0a63a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "B",
+    "when": "after"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Hector",
+   "she": false,
+   "star": true,
+   "look": {
+    "coat": "#1f3f66",
+    "hair": "#222222",
+    "style": "short"
+   },
+   "clue": {
+    "type": "columns",
+    "who": "E",
+    "by": -1,
+    "when": "before"
+   }
+  },
+  {
+   "id": "V",
+   "name": "Vernon",
+   "she": false,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#6b4a2a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "victim",
+    "when": "after"
+   }
+  }
+ ],
+ "answer": {
+  "A": 4,
+  "B": 56,
+  "C": 77,
+  "D": 9,
+  "E": 43,
+  "F": 28,
+  "G": 66,
+  "H": 24,
+  "V": 53,
+  "swap": [
+   "A",
+   "F"
+  ]
+ },
+ "hints": [
+  "Edith was in a corner of the Royal Suite: row 5 column 8, row 7 column 7, or row 9 in column 8 or 9. Basil was two rows south of her, so row 9 is out. Row 7 column 7 is next to a shelf, where only Ada ever was. Edith: row 5, column 8. Basil was in row 7.",
+  "The two who moved took each other's squares, so the same nine squares were used before and after. Each row and column is still used once, whatever the time. Cora was next to a barrel. In the Kitchen, both of those squares are also next to a shelf, which only Ada was. Cora: row 9, column 6.",
+  "Gloria was in a corner of the Ballroom after the blackout. Rows 5, 7 and 9 are taken, and there is a table in row 6 column 3. Gloria: row 8, column 4.",
+  "Before the blackout, Fergus was in row 1. Columns 2 and 9 are next to a shelf, columns 4 and 6 are taken, and the rest is blocked. So he stood in column 5 before. Hector was one column west of Edith before, so he stood somewhere in column 7.",
+  "Did Gloria move? Then her partner stood in row 8 column 4 before. But before, Ada was next to a shelf, Fergus was in row 1 and Hector was in column 7. None of them fits, so Gloria stayed put. The two who moved are among Ada, Fergus and Hector.",
+  "Rows 2, 3, 4 and 6 are left for four squares: the one Ada had before, the one Hector had before, Desmond's and Vernon's. Desmond and Vernon were not next to a shelf. In columns 1, 2, 3 and 9 that leaves them row 2 column 1, row 3 column 3, row 4 column 3, and row 6 in column 1, 2 or 9.",
+  "Suppose Fergus and Hector changed places. Hector ended in the Dining Room, so Fergus and Desmond, alone together, were elsewhere. Fergus was in column 7, in the Library or the Lobby. Desmond has no square in the Library, so it was the Lobby, with Desmond in row 4 column 3 and Fergus in row 6. Rows 2 and 3 are left for Ada and Vernon. Vernon could only be in row 2 column 1, but then Ada's only square in row 3 is in column 1 too. Impossible.",
+  "Suppose Ada and Hector changed places. Fergus stayed in the Dining Room, so Desmond was there too, in row 3 column 3, and nobody else was. That puts Ada, in column 7, in row 4 or 6. Vernon was not in the Ballroom, because Basil and Gloria were both there. That leaves him two squares. If it was row 6 column 9, Ada was in row 4 and Hector in row 2, next to a shelf. Those squares are in columns 3 and 9, both taken. If it was row 2 column 1, his murderer was in the Kitchen too, which can only be Hector in row 4 column 2. Then Basil needs column 9, where row 7 has a table. Impossible.",
+  "So Ada and Fergus changed places. Ada: row 1, column 5. Fergus ended next to a shelf, alone with Desmond. Desmond has no square in the Library, so they were in the Kitchen. Desmond: row 2, column 1. In the Kitchen, that leaves one square next to a shelf. Fergus: row 4, column 2.",
+  "Columns 3 and 9 are left for Basil and Vernon, and row 7 column 9 is a table. Basil: row 7, column 3. In column 9, row 3 is a shelf. Vernon: row 6, column 9. Hector: row 3, column 7.",
+  "After the blackout Vernon was in the Royal Suite, and the only other person there was Edith. Edith is the murderer."
+ ]
+}

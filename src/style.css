@@ -33,6 +33,10 @@ button[aria-pressed=true]{background:var(--gold)}
 #msg{min-height:50px;margin-top:10px;font-weight:700;color:var(--gold)}
 @media(max-width:640px){.play{grid-template-columns:1fr}}@media(max-width:860px) and (min-width:641px){#ppl{grid-template-columns:1fr}}
 
+.bar[hidden]{display:none}#times{margin:0 0 10px;align-items:stretch}#times button{flex:1}
+@media(max-width:640px){#swaps span:first-child{flex-basis:100%}}
+.board.early::after{content:'';position:absolute;inset:0;background:#1f3f6638;pointer-events:none}
+
 .low{background:var(--blush);color:var(--ink)}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px}.low li{margin-bottom:8px}.low ul,.low ol{padding-left:22px;margin:0}summary{cursor:pointer;min-height:44px;font-weight:800;font-size:18px;padding-top:8px}@media(max-width:640px){.two{grid-template-columns:1fr}}
 select{font:800 16px 'Nunito Sans Variable',system-ui,sans-serif;min-height:44px;border:0;border-radius:8px;padding:8px 12px;background:var(--blush);color:var(--ink);max-width:100%}
 select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
