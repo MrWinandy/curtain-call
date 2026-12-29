@@ -32,8 +32,8 @@ This keeps the floor plan, cast and house rule of `grand-theatre-1` and finds ne
 For a new floor plan, copy a file in `puzzles/`, edit it, and add it to `puzzles/index.json`.
 
 - `areas`: one letter per square, matching `areaInfo`
-- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `~` water (use `~` in `areas` too)
-- `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it", or `swap` for "exactly two starred people changed places"
+- `objects`: `.` floor, `C` chair, `R` rug, `T` table, `S` shelf, `K` crate, `L` plant, `B` barrel, `M` mirror, `N` microphone, `~` water (use `~` in `areas` too)
+- `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it", `liar` for "one starred person's statement is false, and that person is the murderer", or `swap` for "exactly two starred people changed places"
 - `event`: only for `swap`, the moment they changed places, as in "the blackout". Clues then take `"when": "before"` or `"after"`, and one without it must hold at both times. `answer` gives the squares after the event, plus `swap` with the two ids
 - `marks`: optional words on the plan, each as text, x and y
 - `answer`: row times grid size plus column, both counted from 0

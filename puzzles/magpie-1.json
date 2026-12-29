@@ -1,0 +1,258 @@
+{
+ "id": "magpie-1",
+ "title": "Smoke and mirrors at the Magpie Club",
+ "intro": "Valentina the Vanishing Lady has made her last disappearance at the magicians' club. Work out where all nine people stood. Whoever was alone in an area with her is the murderer.",
+ "rule": "the murderer lied. One of the three suspects marked with a ★ is the murderer, and that suspect's statement is false. Everyone else told the truth.",
+ "ruleType": "liar",
+ "areas": [
+  "HHHAAAALL",
+  "HHHAAAALL",
+  "HHAAAAALL",
+  "HHAAAAALL",
+  "BBBBCCCCC",
+  "BBBBCCCCK",
+  "BBGGGGCKK",
+  "GGG~~GGKK",
+  "GGG~~GGGK"
+ ],
+ "objects": [
+  "M..K..L.S",
+  ".C..RR..C",
+  "M.C.RRKC.",
+  ".RL..C..S",
+  "T.C.T.C.K",
+  "C.BS.CRT.",
+  ".B.C.L..M",
+  "L.C~~.K.C",
+  ".R.~~C..K"
+ ],
+ "areaInfo": {
+  "H": {
+   "name": "Hall of Mirrors",
+   "the": "the Hall of Mirrors",
+   "where": "in the Hall of Mirrors",
+   "colour": "#cbb7e6",
+   "label": [
+    1.8,
+    1
+   ]
+  },
+  "A": {
+   "name": "Stage",
+   "the": "the Stage",
+   "where": "on the Stage",
+   "colour": "#e9b872",
+   "label": [
+    4.5,
+    4
+   ]
+  },
+  "L": {
+   "name": "Library",
+   "the": "the Library",
+   "where": "in the Library",
+   "colour": "#c9c3bd",
+   "label": [
+    8,
+    4
+   ]
+  },
+  "B": {
+   "name": "Bar",
+   "the": "the Bar",
+   "where": "in the Bar",
+   "colour": "#f6e08c",
+   "label": [
+    0.55,
+    7
+   ]
+  },
+  "C": {
+   "name": "Card Room",
+   "the": "the Card Room",
+   "where": "in the Card Room",
+   "colour": "#dd8f86",
+   "label": [
+    6,
+    6
+   ]
+  },
+  "G": {
+   "name": "Garden",
+   "the": "the Garden",
+   "where": "in the Garden",
+   "colour": "#b9d8a8",
+   "label": [
+    2.5,
+    9
+   ]
+  },
+  "K": {
+   "name": "Cloakroom",
+   "the": "the Cloakroom",
+   "where": "in the Cloakroom",
+   "colour": "#a9cfd6",
+   "label": [
+    8,
+    8
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Astrid",
+   "she": true,
+   "star": 1,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#e0a63a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "column",
+    "edge": "first"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Bruno",
+   "she": false,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#222222",
+    "style": "short"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "E",
+    "by": 3
+   }
+  },
+  {
+   "id": "C",
+   "name": "Cordelia",
+   "she": true,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#b5532a",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "onlyNear",
+    "object": "L"
+   }
+  },
+  {
+   "id": "D",
+   "name": "Dexter",
+   "she": false,
+   "star": 1,
+   "look": {
+    "coat": "#1f3f66",
+    "hair": "#3a2013",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "area",
+    "area": "G"
+   }
+  },
+  {
+   "id": "E",
+   "name": "Esme",
+   "she": true,
+   "look": {
+    "coat": "#d9d3cf",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "K"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Fabian",
+   "she": false,
+   "star": 1,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#c9c9c9",
+    "style": "short"
+   },
+   "clue": {
+    "type": "near",
+    "object": "B"
+   }
+  },
+  {
+   "id": "G",
+   "name": "Ginger",
+   "she": true,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#b5532a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "onlyOn",
+    "object": "R"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Horatio",
+   "she": false,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#7a3b1d",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "A"
+   }
+  },
+  {
+   "id": "V",
+   "name": "Valentina",
+   "she": true,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#6b4a2a",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "victim"
+   }
+  }
+ ],
+ "answer": {
+  "A": 1,
+  "B": 79,
+  "C": 68,
+  "D": 57,
+  "E": 53,
+  "F": 38,
+  "G": 22,
+  "H": 33,
+  "V": 9
+ },
+ "hints": [
+  "Start with the people who cannot lie. Only one corner of the Stage is free. Horatio: row 4, column 7. Bruno was three rows south of Esme, and she was in a corner of the Cloakroom. Only the highest corner leaves three rows below it. Esme: row 6, column 9. That puts Bruno in row 9, in the Garden.",
+  "Ginger needs a rug outside rows 4 and 9 and column 7. All that are left are on the Stage, in rows 2 and 3, columns 5 and 6. So Horatio and Ginger were both on the Stage, and Valentina was not.",
+  "Valentina was with the murderer, who is a suspect. So she was not in the Garden with Bruno, nor in the Cloakroom with Esme. The murderer was not in those areas either, nor on the Stage.",
+  "Now test the suspects' statements. If Astrid told the truth, she was in column 1, in row 2 or row 7. If Dexter told the truth, he was in the Garden. If Fabian told the truth, he was at row 5 column 3 or row 7 column 1. Only one of the three lied.",
+  "Suppose Dexter lied. Astrid would have column 1, so Fabian would be in row 5, column 3. Dexter and Valentina would have no square in row 7, and only Cordelia could fill row 8. So Astrid would fill row 7, and Dexter, Ginger and Valentina would share rows 1, 2 and 3. Then nobody could fill column 4: its free squares in those rows are on the Stage, and Ginger's rugs are in columns 5 and 6. Impossible. Dexter was in the Garden.",
+  "Suppose Fabian lied. Only he or Valentina could fill row 5, in the Bar or the Card Room, with the other in the same area. Rows 4, 6 and 9 and column 7 are taken, so the only second square is row 7, column 1. It is next to a barrel, so it would be Valentina's. But Astrid, telling the truth, would need column 1 too. Impossible. Fabian was next to a barrel.",
+  "So Astrid lied: she was not in column 1. Suppose Fabian were at row 7, column 1. Only Astrid or Valentina could fill row 5, in the Card Room because Fabian would be in the Bar, and the other would find no free Card Room square. Impossible. Fabian: row 5, column 3.",
+  "Dexter was in the Garden. Row 9 and column 3 are taken, so one square is left. Dexter: row 7, column 4.",
+  "Astrid, Ginger and Valentina cannot be in row 8, so it is Cordelia's, in column 2 or column 6. The other three share rows 1, 2 and 3.",
+  "Of the people left, only Valentina can fill column 1, and row 2 has its only free square. Valentina: row 2, column 1. That is the Hall of Mirrors, so Astrid was there too. Ginger takes row 3 and Astrid row 1, where column 3 is taken. Astrid: row 1, column 2.",
+  "Column 2 is taken. Cordelia: row 8, column 6. Ginger: row 3, column 5. Bruno: row 9, column 8.",
+  "Astrid claimed to be in the first column, but she was in the Hall of Mirrors, alone with Valentina. Astrid is the murderer."
+ ]
+}
