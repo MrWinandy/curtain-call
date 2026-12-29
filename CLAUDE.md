@@ -8,6 +8,7 @@ A murder logic puzzle for the browser: plain HTML, CSS and JavaScript modules, n
 - Original theme, title, characters and art. Do not use the Murdoku name, characters or book pages.
 - Every case has exactly one solution, and its house rule must be needed to reach it.
 - The house rule is always shown on the page.
+- Characters' names follow the alphabet: the first begins with A, the second with B, and so on. The victim's begins with V. A person's `id` is that letter.
 
 ## Working on it
 
@@ -18,7 +19,7 @@ A murder logic puzzle for the browser: plain HTML, CSS and JavaScript modules, n
 - In `swap` cases the board stores the squares after the event (`state.pos`). The before view is worked out from the chosen pair, never stored. Starred people's clues, and clues that mention them, always say when.
 - A new clue type needs both its wording (`clueText`) and its logic (`rules`) in `src/engine.js`, and an entry in `tools/generate.mjs` if generated cases should use it.
 - A new file the game loads must be added to the lists in `sw.js` and, if it is outside the copied folders, in `.github/workflows/pages.yml`.
-- Progress is saved under `case:<id>`, so do not rename the id of a published case.
+- Progress is saved under `case:<id>`, so do not rename the id of a published case. It stores people by letter: `formerIds` in `marigold-1` maps its old letters to the new ones, so games started before the change still open.
 - Check changes at phone width (375 px) as well as on desktop.
 
 ## Difficulty of the cases

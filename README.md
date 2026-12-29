@@ -36,6 +36,7 @@ For a new floor plan, copy a file in `puzzles/`, edit it, and add it to `puzzles
 - `rule`: the house rule as shown on the page. `ruleType` says how it is checked: leave it out for "starred people were in starred areas", or use `balance` for "as many starred people west of the middle column as east of it", `liar` for "one starred person's statement is false, and that person is the murderer", or `swap` for "exactly two starred people changed places"
 - `event`: only for `swap`, the moment they changed places, as in "the blackout". Clues then take `"when": "before"` or `"after"`, and one without it must hold at both times. `answer` gives the squares after the event, plus `swap` with the two ids
 - `marks`: optional words on the plan, each as text, x and y
+- `people`: names run A, B, C and so on in order, and the victim's starts with V. Each `id` is the first letter of the name
 - `answer`: row times grid size plus column, both counted from 0
 
 ## Where things are

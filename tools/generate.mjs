@@ -81,7 +81,7 @@ while (Date.now() < end) {
   if (size !== 1) continue;
   const loose = new Set(solve(q, { limit: 60, houseRule: false }).map(x => murderer(q, x).id));
   if (loose.size < 2) continue; // the house rule must matter
-  await writeFile(new URL(`${id}.json`, dir), JSON.stringify({ ...q, id, title, answer, hints: [] }, null, 1) + '\n');
+  await writeFile(new URL(`${id}.json`, dir), JSON.stringify({ ...q, id, title, answer, hints: [], formerIds: undefined }, null, 1) + '\n');
   await writeFile(new URL('index.json', dir), JSON.stringify([...index, { id, title }], null, 1) + '\n');
   console.log(`Made puzzles/${id}.json. One solution; the house rule is needed.`);
   process.exit(0);
