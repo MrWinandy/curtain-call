@@ -1,10 +1,10 @@
-import { board, clueText, murderer } from './engine.js';
+import { board, clueText, murderer, swapped } from './engine.js';
 import { OBJECT_ART, face } from './art.js';
 
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
-let p, b, state, past, chosen = null, noting = false;
-const empty = () => ({ pos: {}, x: {}, notes: {}, auto: false, hint: 0, renamed: true });
+let p, b, state, past, chosen = null, noting = false, early = false; // early: the board shows the time before the swap
+const empty = () => ({ pos: {}, x: {}, notes: {}, notesBefore: {}, swap: ['', ''], auto: false, hint: 0, renamed: true });
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -22,6 +22,11 @@ function load(id) {
 const save = () => store.set(`case:${p.id}`, state);
 const remember = () => { past.push(JSON.stringify(state)); if (past.length > 200) past.shift(); };
 const person = id => p.people.find(x => x.id === id);
+// In 'swap' cases state.pos holds the squares after the swap. A pair counts once both names are chosen.
+const pair = () => state.swap[0] && state.swap[1] ? state.swap : null;
+const shown = id => early ? swapped(pair(), id) : id; // whose later square to use for a person in the view on screen
+const notesFor = id => early && person(id).star ? state.notesBefore : state.notes; // only starred people may move
+const notesAt = i => p.people.map(x => x.id).filter(id => (notesFor(id)[i] || '').includes(id)).join('');
 
 function drawMap() {
   const n = b.n, S = 60, at = (r, c) => { const a = p.areas[r]?.[c]; return a === '~' ? undefined : a; }; // water is outside every area
@@ -60,11 +65,11 @@ function drawMap() {
 }
 
 function draw() {
-  const at = Object.fromEntries(Object.entries(state.pos).map(([id, i]) => [i, id])), used = Object.values(state.pos);
+  const at = Object.fromEntries(Object.entries(state.pos).map(([id, i]) => [i, shown(id)])), used = Object.values(state.pos);
   for (let i = 0; i < b.n * b.n; i++) {
     const cell = $('c' + i), id = at[i];
     const auto = state.auto && b.open(i) && used.some(j => b.row(j) === b.row(i) || b.col(j) === b.col(i));
-    cell.innerHTML = id ? `<b class="${person(id).victim ? 'v' : ''}">${id}</b>` : state.x[i] ? '<i>✕</i>' : auto ? '<i class="a">✕</i>' : state.notes[i] ? `<u>${state.notes[i]}</u>` : '';
+    cell.innerHTML = id ? `<b class="${person(id).victim ? 'v' : ''}">${id}</b>` : state.x[i] ? '<i>✕</i>' : auto ? '<i class="a">✕</i>' : notesAt(i) ? `<u>${notesAt(i)}</u>` : '';
     cell.disabled = !b.open(i);
     cell.ariaLabel = `Row ${b.row(i) + 1}, column ${b.col(i) + 1}${id ? ', ' + person(id).name : state.x[i] ? ', crossed out' : ''}`;
   }
@@ -72,12 +77,20 @@ function draw() {
     $('p' + id).ariaPressed = chosen === id;
     $('p' + id).classList.toggle('in', id in state.pos);
   }
+  if (p.ruleType === 'swap') {
+    $('tBefore').ariaPressed = early; $('tAfter').ariaPressed = !early;
+    $('cells').closest('.board').classList.toggle('early', early);
+    ['s0', 's1'].forEach((s, k) => { $(s).value = state.swap[k]; for (const o of $(s).options) o.disabled = !!o.value && o.value === state.swap[1 - k]; });
+  }
   $('mPlace').ariaPressed = !noting; $('mNote').ariaPressed = noting; $('auto').checked = state.auto;
 }
 
 const full = () => p.people.every(x => x.id in state.pos);
 function verdict() {
-  if (!p.people.every(x => state.pos[x.id] === p.answer[x.id])) return say('Everyone is placed, but something does not fit the clues yet.');
+  if (p.ruleType === 'swap' && !pair()) return say('Everyone is placed. Now choose the two who changed places.');
+  const right = p.people.every(x => state.pos[x.id] === p.answer[x.id]) && (!p.answer.swap || p.answer.swap.every(id => state.swap.includes(id)));
+  if (!right) return say('Everyone is placed, but something does not fit the clues yet.');
+  early = false; draw(); // end on the time of the murder
   const m = murderer(p), v = p.people.find(x => x.victim);
   say(`Case closed. ${m.name} was alone ${p.areaInfo[b.area(p.answer[v.id])].where} with ${v.name}: ${m.she ? 'she' : 'he'} is the murderer.`);
 }
@@ -89,20 +102,33 @@ $('ppl').onclick = e => {
 };
 $('cells').onclick = e => {
   const cell = e.target.closest('button'); if (!cell) return;
-  const i = +cell.dataset.i, here = p.people.find(x => state.pos[x.id] === i)?.id;
+  const i = +cell.dataset.i, here = p.people.find(x => state.pos[shown(x.id)] === i)?.id;
   if (noting && !chosen) return say('Choose a person first, then the squares where they could be.');
   remember();
   if (noting) {
-    const s = new Set(state.notes[i] || ''); s.has(chosen) ? s.delete(chosen) : s.add(chosen);
-    state.notes[i] = [...s].sort().join('');
+    const notes = notesFor(chosen), s = new Set(notes[i] || ''); s.has(chosen) ? s.delete(chosen) : s.add(chosen);
+    notes[i] = [...s].sort().join('');
   } else if (chosen) {
-    if (here) delete state.pos[here];
-    if (here !== chosen) { state.pos[chosen] = i; delete state.x[i]; }
+    if (here) delete state.pos[shown(here)];
+    if (here !== chosen) { state.pos[shown(chosen)] = i; delete state.x[i]; }
     chosen = null;
-  } else if (here) delete state.pos[here];
+  } else if (here) delete state.pos[shown(here)];
   else if (state.x[i]) delete state.x[i];
   else state.x[i] = 1;
   save(); draw(); if (!noting && full()) verdict();
+};
+const view = before => { early = before; draw(); say(before ? `The board now shows everyone before ${p.event}.` : `The board now shows everyone after ${p.event}, when the murder happened.`); };
+$('tBefore').onclick = () => view(true);
+$('tAfter').onclick = () => view(false);
+$('s0').onchange = $('s1').onchange = () => {
+  remember();
+  const was = Object.fromEntries(p.people.filter(x => shown(x.id) in state.pos).map(x => [x.id, state.pos[shown(x.id)]]));
+  state.swap = [$('s0').value, $('s1').value];
+  // keep the people on screen where they are: it is the other view that changes
+  state.pos = Object.fromEntries(Object.entries(was).map(([id, i]) => [shown(id), i]));
+  save(); draw();
+  if (full() && pair()) verdict();
+  else if (pair()) say(`${person(state.swap[0]).name} and ${person(state.swap[1]).name} now trade squares between the two views.`);
 };
 $('mPlace').onclick = () => { noting = false; draw(); };
 $('mNote').onclick = () => { noting = true; draw(); say('Choose a person, then every square where they could be.'); };
@@ -123,11 +149,17 @@ $('hint').onclick = () => {
 
 async function open(id) {
   p = await (await fetch(`puzzles/${id}.json`)).json(); b = board(p);
-  state = { ...empty(), ...load(id) }; past = []; chosen = null; noting = false;
+  state = { ...empty(), ...load(id) }; past = []; chosen = null; noting = false; early = false;
   store.set('last', id);
   $('title').textContent = p.title; $('intro').textContent = p.intro; $('rule').textContent = p.rule;
   $('ppl').innerHTML = p.people.map(x => `<button id="p${x.id}" data-p="${x.id}" class="${x.victim ? 'vic' : ''}">${face(x)}<span><strong>${x.name}${x.star ? ' ★' : ''}</strong>${x.victim ? 'The victim. ' : ''}${clueText(p, x)}</span></button>`).join('');
   $('sol').innerHTML = hints().map(h => `<li>${h}</li>`).join(''); $('sol').closest('details').open = false;
+  $('times').hidden = $('swaps').hidden = $('swapHelp').hidden = p.ruleType !== 'swap';
+  $('cells').closest('.board').classList.remove('early');
+  if (p.ruleType === 'swap') {
+    $('tBefore').textContent = `Before ${p.event}`; $('tAfter').textContent = `After ${p.event}`;
+    for (const s of ['s0', 's1']) $(s).innerHTML = '<option value="">Who?</option>' + p.people.filter(x => x.star).map(x => `<option value="${x.id}">${x.name}</option>`).join('');
+  }
   drawMap(); draw(); say('Choose a person, then a square. With nobody chosen, a square gets a cross.');
 }
 
