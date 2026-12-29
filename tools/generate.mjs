@@ -1,7 +1,7 @@
 // Makes a new case on the floor plan and cast of an existing one.
 // node tools/generate.mjs <base-id> <new-id> "<title>" [seed]
 import { readFile, writeFile } from 'node:fs/promises';
-import { board, solve, keepsHouseRule, OBJECTS, murderer } from '../src/engine.js';
+import { board, solve, keepsHouseRule, OBJECTS, murderer, swapped } from '../src/engine.js';
 const [base, id, title, seedArg = '1'] = process.argv.slice(2);
 if (!/^[a-z0-9-]+$/.test(id || '') || !title) { console.error('Usage: node tools/generate.mjs <base-id> <new-id> "<title>" [seed]'); process.exit(1); }
 const dir = new URL('../puzzles/', import.meta.url), read = async f => JSON.parse(await readFile(new URL(f, dir)));
@@ -20,6 +20,7 @@ function scene() {
     const cells = shuffle(ids).map((_, r) => r), cols = shuffle(cells), at = shuffle(cells.map(r => r * b.n + cols[r]));
     if (!at.every(b.open)) continue;
     const a = Object.fromEntries(ids.map((x, k) => [x, at[k]]));
+    if (p.ruleType === 'swap') a.swap = shuffle(p.people.filter(x => x.star).map(x => x.id)).slice(0, 2).sort();
     if (ids.filter(x => b.area(a[x]) === b.area(a[victim])).length !== 2) continue;
     if (liars ? !p.people.find(x => x.id === murderer(p, a).id).star : !keepsHouseRule(p, a)) continue;
     return a;
@@ -56,11 +57,19 @@ function claims(id, a) { // true statements, or false ones for the murderer
     ...others.flatMap(who => [{ type: 'side', who, side: 'east' }, { type: 'side', who, side: 'west' }, { type: 'diagonal', who }]),
   ].filter(c => !true_.has(JSON.stringify(c)));
 }
+// 'swap' cases: clues from both times. A clue says when unless it concerns only people who never move.
+function timedClues(id, a) {
+  if (!a.swap) return trueClues(id, a);
+  const early = Object.fromEntries(ids.map(x => [x, a[swapped(a.swap, x)]])), star = x => p.people.find(y => y.id === x).star;
+  const still = c => !star(id) && !/^alone/.test(c.type) && !(c.who && star(c.who));
+  const after = trueClues(id, a).map(c => still(c) ? c : { ...c, when: 'after' });
+  return [...after, ...trueClues(id, early).filter(c => !still(c)).map(c => ({ ...c, when: 'before' }))];
+}
 const varied = q => { const n = {}; for (const x of q.people) n[x.clue.type] = (n[x.clue.type] || 0) + 1; return Object.keys(n).length >= 6 && Math.max(...Object.values(n)) <= 2; };
 const choose = list => { const type = pick([...new Set(list.map(c => c.type))]); return pick(list.filter(c => c.type === type)); };
 const end = Date.now() + 5 * 60e3;
 while (Date.now() < end) {
-  const answer = scene(), pool = Object.fromEntries(ids.filter(x => x !== victim).map(x => [x, (liars && p.people.find(y => y.id === x).star ? claims : trueClues)(x, answer)]));
+  const answer = scene(), pool = Object.fromEntries(ids.filter(x => x !== victim).map(x => [x, (liars && p.people.find(y => y.id === x).star ? claims : timedClues)(x, answer)]));
   const deal = pre => ({ ...p, people: p.people.map(x => x.victim ? x : { ...x, clue: pre(x) }) });
   let q; do q = deal(x => choose(pool[x.id])); while (!varied(q));
   let size = solve(q, { limit: 30 }).length;

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { board, clueText, keepsHouseRule, murderer, solve } from '../src/engine.js';
+import { board, clueText, keepsHouseRule, murderer, solve, clueRules, swapped } from '../src/engine.js';
 const dir = new URL('../puzzles/', import.meta.url), read = async f => JSON.parse(await readFile(new URL(f, dir)));
 const index = await read('index.json');
 test('every puzzle file is listed', async () => {
@@ -25,10 +25,32 @@ for (const { id, title } of index) {
   if (p.hints.length) test(`${id}: the hints place everyone correctly and name the murderer`, () => {
     const placed = {};
     for (const [, name, r, c] of p.hints.join(' ').matchAll(/(\w+): row (\d+), column (\d+)/g)) placed[p.people.find(x => x.name === name).id] = (r - 1) * b.n + (c - 1);
-    assert.deepEqual(placed, { ...p.answer });
+    const { swap, ...squares } = p.answer;
+    assert.deepEqual(placed, squares);
     assert.ok(p.hints.at(-1).endsWith(`${murderer(p).name} is the murderer.`));
   });
 }
 test('first case: 53 solutions without the house rule', async () => {
   assert.equal(solve(await read('grand-theatre-1.json'), { houseRule: false }).length, 53);
 });
+for (const { id } of index) {
+  const p = await read(`${id}.json`);
+  if (p.ruleType !== 'swap') continue;
+  const starred = p.people.filter(x => x.star).map(x => x.id), says = c => c.type === 'alone' || c.type === 'aloneWith' || starred.includes(c.who);
+  test(`${id}: a clue says when, exactly if somebody who may have moved is involved`, () => p.people.forEach(x =>
+    assert.equal(!!x.clue.when, !!x.victim || !!x.star || says(x.clue), x.name)));
+  test(`${id}: there are clues about both times, and it is not solved by assuming nobody moved`, () => {
+    for (const w of ['before', 'after']) assert.ok(p.people.some(x => !x.victim && x.clue.when === w));
+    assert.equal(solve({ ...p, ruleType: 'none' }).length, 0);
+  });
+  test(`${id}: every clue holds at its own time`, () => {
+    // Freeze each time as a case where nobody moves, and check the clues of that time there.
+    const early = Object.fromEntries(p.people.map(x => [x.id, p.answer[swapped(p.answer.swap, x.id)]]));
+    const holds = (when, at) => {
+      const q = { ...p, ruleType: 'none', people: p.people.filter(x => x.victim || (x.clue.when || when) === when) };
+      const { one, two } = clueRules(q, board(p), false, p.people.map(x => x.id));
+      return one.every(([a, f]) => f(at[a])) && two.every(([a, c, f]) => f(at[a], at[c]));
+    };
+    assert.ok(holds('before', early)); assert.ok(holds('after', p.answer));
+  });
+}

@@ -1,0 +1,260 @@
+{
+ "id": "palazzo-1",
+ "title": "Midnight at the Palazzo",
+ "intro": "Valentina the heiress threw a masked ball beside the canal and did not live to see it end. Work out where all nine people stood after the last stroke of midnight. Whoever was alone in an area with her then is the murderer.",
+ "rule": "at midnight, exactly two of the masked guests, marked with a ★, changed places. Each took the other's square, and nobody else moved. Some clues are about the time before, some about the time after. A clue with no time was true all evening.",
+ "ruleType": "swap",
+ "event": "midnight",
+ "areas": [
+  "~GGGGGLL~",
+  "GGGGGLLLL",
+  "GGGBBBLLL",
+  "CCBBBBBLL",
+  "CCBBBBBTT",
+  "CCCBBBTTT",
+  "CCCOOOTTT",
+  "~OOOOOOT~",
+  "~~OOOOO~~"
+ ],
+ "objects": [
+  "~.L..C.S~",
+  ".R.LC...S",
+  "L..C.R.C.",
+  ".C.RRT.L.",
+  "S..RR.C.K",
+  "C.T.C.R..",
+  ".R..B..TC",
+  "~K.C..R.~",
+  "~~.B.C.~~"
+ ],
+ "areaInfo": {
+  "G": {
+   "name": "Garden",
+   "the": "the Garden",
+   "where": "in the Garden",
+   "colour": "#b9d8a8",
+   "label": [
+    2.5,
+    2
+   ]
+  },
+  "L": {
+   "name": "Gallery",
+   "the": "the Gallery",
+   "where": "in the Gallery",
+   "colour": "#cbb7e6",
+   "label": [
+    7.5,
+    3
+   ]
+  },
+  "B": {
+   "name": "Grand Salon",
+   "the": "the Grand Salon",
+   "where": "in the Grand Salon",
+   "colour": "#dd8f86",
+   "label": [
+    4.5,
+    5
+   ]
+  },
+  "C": {
+   "name": "Chapel",
+   "the": "the Chapel",
+   "where": "in the Chapel",
+   "colour": "#f6e08c",
+   "label": [
+    1.2,
+    6
+   ]
+  },
+  "T": {
+   "name": "Treasury",
+   "the": "the Treasury",
+   "where": "in the Treasury",
+   "colour": "#c9c3bd",
+   "label": [
+    7.8,
+    6
+   ]
+  },
+  "O": {
+   "name": "Landing Stage",
+   "the": "the Landing Stage",
+   "where": "on the Landing Stage",
+   "colour": "#e9c58f",
+   "label": [
+    4.5,
+    8
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Alma",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "column",
+    "edge": "last",
+    "when": "after"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Bruno",
+   "she": false,
+   "star": true,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#3a2013",
+    "style": "short"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "A",
+    "by": 2,
+    "when": "before"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Celeste",
+   "she": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#e0a63a",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "A",
+    "by": 2,
+    "when": "after"
+   }
+  },
+  {
+   "id": "D",
+   "name": "Dante",
+   "she": false,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#222222",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "aloneWith",
+    "who": "H",
+    "when": "before"
+   }
+  },
+  {
+   "id": "E",
+   "name": "Elena",
+   "she": true,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#b5532a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "B"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Fabio",
+   "she": false,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#c9c9c9",
+    "style": "short"
+   },
+   "clue": {
+    "type": "onlyNear",
+    "object": "T"
+   }
+  },
+  {
+   "id": "G",
+   "name": "Ginevra",
+   "she": true,
+   "star": true,
+   "look": {
+    "coat": "#1f3f66",
+    "hair": "#d9d3cf",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "onlyOn",
+    "object": "C",
+    "when": "after"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Horatio",
+   "she": false,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#7a3b1d",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "corner",
+    "area": "C"
+   }
+  },
+  {
+   "id": "V",
+   "name": "Valentina",
+   "she": true,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#6b4a2a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "victim",
+    "when": "after"
+   }
+  }
+ ],
+ "answer": {
+  "A": 26,
+  "B": 4,
+  "C": 38,
+  "D": 55,
+  "E": 48,
+  "F": 70,
+  "G": 77,
+  "H": 27,
+  "V": 15,
+  "swap": [
+   "A",
+   "B"
+  ]
+ },
+ "hints": [
+  "After midnight, Celeste was two rows south of Alma. Before midnight, Bruno was two rows south of Alma. Celeste never moved. If Alma had not moved either, Bruno would have stood in Celeste's row before midnight. Impossible. So Alma changed places, with Bruno or with Ginevra.",
+  "The two who moved took each other's squares, so the same nine squares were used before and after. Horatio was in a corner of the Chapel. Row 4 column 2 is a chair, and only Ginevra was on a chair. Row 7 column 3 is next to a table, and only Fabio was. So Horatio was in column 1, in row 4 or row 7.",
+  "Dante was in the Chapel with Horatio, and nobody else was there before midnight. The same squares were used later, so nobody else was there after midnight either. Dante was not in column 1, on a chair or next to a table. That leaves column 2, in row 5 or row 7.",
+  "Alma was in the last column after midnight. Row 7 is a chair, so she was in row 3, 4 or 6, and Celeste in row 5, 6 or 8. Elena was in a corner of the Grand Salon. Leaving out chairs and squares next to a table, she was in row 4, 5 or 6. Fabio's tables put him in rows 3 to 8.",
+  "So who was in rows 1, 2 and 9? Not Alma, Celeste, Elena, Fabio, Horatio or Dante. It was Bruno, Ginevra and Valentina, one in each.",
+  "Suppose Alma and Ginevra changed places. Then Ginevra ended where Alma had been, two rows north of Bruno. But no two of rows 1, 2 and 9 are two rows apart. Impossible. So Alma and Bruno changed places.",
+  "Bruno therefore ended two rows north of Alma. He was in row 1 or 2. Suppose it was row 2. Alma would be in row 4 and Celeste in row 6. Horatio would be in row 7 and Dante in row 5, and Elena would have no row left. Impossible. So Bruno was in row 1. Alma: row 3, column 9. Celeste was in row 5.",
+  "Row 5 is taken, so Dante: row 7, column 2. Horatio: row 4, column 1. Elena was in row 6, in column 4 or column 6. Only row 8 is left for Fabio, where one square is next to a table. Fabio: row 8, column 8.",
+  "Ginevra and Valentina were in rows 2 and 9. In row 9, Valentina would have been alone on the Landing Stage, with no murderer. So she was in row 2 and Ginevra in row 9, on its only chair. Ginevra: row 9, column 6. Then Elena: row 6, column 4.",
+  "Columns 3, 5 and 7 are left. Row 2 column 5 is a chair. Suppose Valentina was in column 3, in the Garden. Celeste could not be in column 7, which is a chair, so she would be in column 5 and Bruno in column 7, in the Gallery. Valentina would have been alone. Impossible. Valentina: row 2, column 7.",
+  "Row 1 column 3 is a plant. Bruno: row 1, column 5. Celeste: row 5, column 3.",
+  "After midnight Valentina was in the Gallery, and the only other person there was Alma, who had just changed places with Bruno. Alma is the murderer."
+ ]
+}

@@ -44,14 +44,35 @@ export function clueText(p, person) {
     side: () => `${c.side} of ${name(c.who)}`,
     diagonal: () => `on the same diagonal as ${name(c.who)}`,
   }[c.type]();
-  const they = person.she ? 'she' : 'he', They = person.she ? 'She' : 'He';
-  return p.ruleType === 'liar' && person.star ? `${They} claims ${they} was ${say}.` : `${They} was ${say}.`;
+  const when = c.when ? ` ${c.when} ${p.event}` : '', they = person.she ? 'she' : 'he', They = person.she ? 'She' : 'He';
+  return p.ruleType === 'liar' && person.star ? `${They} claims ${they} was ${say}.` : `${They} was ${say}${when}.`;
+}
+
+// 'swap' house rule: exactly two starred people changed places at `p.event`. Squares are always those after it.
+// The person found after the event on the square where `id` stood before it.
+export const swapped = (swap, id) => id === swap?.[0] ? swap[1] : id === swap?.[1] ? swap[0] : id;
+
+/** The pairs who may have changed places. Without the house rule, that is any two people. */
+export function swapPairs(p, houseRule = true) {
+  const may = p.people.filter(x => x.star || !houseRule).map(x => x.id);
+  return may.flatMap((x, k) => may.slice(k + 1).map(y => [x, y]));
+}
+
+// A clue about the time before the swap is a clue about whoever stood on those squares after it.
+function rules(p, b, houseRule, swap, liar) {
+  if (!swap) return clueRules(p, b, houseRule, undefined, liar);
+  const at = when => clueRules({ ...p, people: p.people.filter(x => (x.clue.when || when) === when) }, b, houseRule, p.people.map(x => x.id));
+  const after = at('after'), before = at('before'), then = id => swapped(swap, id);
+  return {
+    one: [...after.one, ...before.one.map(([id, f]) => [then(id), f])],
+    two: [...after.two, ...before.two.map(([x, y, f]) => [then(x), then(y), f])],
+  };
 }
 
 // one: tests on one person's square. two: tests on a pair of squares.
 // liar: the person whose statement is false, in cases with the 'liar' house rule.
-function rules(p, b, houseRule, liar) {
-  const one = [], two = [], ids = p.people.map(x => x.id);
+export function clueRules(p, b, houseRule, ids = p.people.map(x => x.id), liar) {
+  const one = [], two = [];
   for (const { id, star, clue: c } of p.people) {
     const others = ids.filter(x => x !== id);
     const only = f => { one.push([id, f]); others.forEach(o => one.push([o, i => !f(i)])); };
@@ -92,7 +113,7 @@ function rules(p, b, houseRule, liar) {
 
 // 'liar' house rule: is this person's statement false in a complete arrangement?
 function lied(p, b, person, at) {
-  const { one, two } = rules({ ...p, people: [person] }, b, false);
+  const { one, two } = clueRules({ ...p, people: [person] }, b, false);
   return !(one.every(([w, f]) => f(at[w])) && two.every(([w, o, f]) => f(at[w], at[o])));
 }
 
@@ -111,14 +132,25 @@ export function keepsHouseRule(p, at) {
     const liars = p.people.filter(x => x.star && lied(p, b, x, at));
     return liars.length === 1 && liars[0].id === murderer(p, at).id;
   }
+  if (p.ruleType === 'swap') return at.swap.every(id => p.people.find(x => x.id === id).star);
   return p.people.every(x => !x.star || p.areaInfo[b.area(at[x.id])].star);
 }
 
-/** Every solution, up to `limit`, as { personId: squareIndex }. */
-export function solve(p, { limit = Infinity, houseRule = true, liar } = {}) {
-  if (p.ruleType === 'liar' && !liar) // one starred person lied: try each in turn
-    return p.people.filter(x => x.star).flatMap(x => solve(p, { limit, houseRule, liar: x.id })).slice(0, limit);
-  const b = board(p), { one, two } = rules(p, b, houseRule, liar), found = [];
+/** Every solution, up to `limit`, as { personId: squareIndex }. With the 'swap' rule, `swap` holds the two who changed places. */
+export function solve(p, { limit = Infinity, houseRule = true } = {}) {
+  if (p.ruleType === 'liar') // one starred person lied: try each in turn
+    return p.people.filter(x => x.star).flatMap(x => arrangements(p, limit, houseRule, undefined, x.id)).slice(0, limit);
+  if (p.ruleType !== 'swap') return arrangements(p, limit, houseRule);
+  const found = [];
+  for (const swap of swapPairs(p, houseRule)) {
+    if (found.length >= limit) break;
+    found.push(...arrangements(p, limit - found.length, houseRule, swap).map(at => ({ ...at, swap })));
+  }
+  return found;
+}
+
+function arrangements(p, limit, houseRule, swap, liar) {
+  const b = board(p), { one, two } = rules(p, b, houseRule, swap, liar), found = [];
   const victim = p.people.find(x => x.victim).id, ids = p.people.map(x => x.id);
   const start = Object.fromEntries(ids.map(id => [id, b.cells.filter(i => one.every(([w, f]) => w !== id || f(i)))]));
   const links = Object.fromEntries(ids.map(id => [id, two.flatMap(([a, c, f]) =>

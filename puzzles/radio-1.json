@@ -1,6 +1,6 @@
 {
  "id": "radio-1",
- "title": "Dead air at Radio Meridian",
+ "title": "Dead air at Radio Aurora",
  "intro": "Vernon the station manager went off the air in the middle of the evening show. Work out where all nine people stood. Whoever was alone in an area with him is the murderer.",
  "rule": "the murderer lied. One of the three suspects marked with a ★ is the murderer, and that suspect's statement is false. Everyone else told the truth.",
  "ruleType": "liar",
