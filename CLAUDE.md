@@ -28,7 +28,7 @@ Judged by working each case through by hand and with a solver that only uses hum
 - `grand-theatre-1`: hard. Direct deductions leave 69 possible squares across the nine people, so the first "suppose" comes early, on an open board.
 - `grand-theatre-2`: medium. The key is that Greta, Agnes and Elise fill columns 1, 6 and 7. Direct deductions then leave 25 possible squares, and one "suppose" step settles it.
 - `marigold-1`: meant to match `grand-theatre-1`. Its first version, never published, matched on squares left (64 against 68) but Jeff found it much harder. So squares left is a poor measure. Counting the cases a player must try, using only simple deductions, showed the gap: 9 for `grand-theatre-1`, more than 40 for that version. The current version has 9.
-- `radio-1` and `magpie-1`: meant to match `grand-theatre-1`. Counting "suppose this suspect lied" as a case, they need 9 and 8 cases. Jeff has not judged them yet.
+- `radio-1` and `magpie-1`: meant to match `grand-theatre-1`. Counting "suppose this suspect lied" as a case, they need 9 and 8 cases. Jeff played the preview that holds both and called it great.
 - `meridian-1` and `palazzo-1`: meant to match `grand-theatre-1`. Same count, with "who changed places?" as one more unknown: 9 and 10. In `palazzo-1`, two of the three possible pairs fall to a short row argument. Jeff has played `meridian-1` and loved it. He has not played `palazzo-1` yet.
 
 ## Known gaps
