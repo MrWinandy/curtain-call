@@ -24,12 +24,12 @@
 <div class="bar"><label><input type="checkbox" id="auto">Cross out used rows and columns</label></div>
 <div class="bar" id="swaps" role="group" aria-label="Who changed places" hidden><span>Changed places:</span><select id="s0" aria-label="First person who changed places"></select><span>and</span><select id="s1" aria-label="Second person who changed places"></select></div>
 <div id="msg" role="status">Choose a person, then a square. With nobody chosen, a square gets a cross.</div>
-</div><div id="ppl"></div></div>
+</div><div><div class="bar" id="claims"></div><div id="ppl"></div></div></div>
 </main>
 
 <section class="low"><div class="w"><h2>How to read the clues</h2>
-<div class="two"><ul><li>Each row and each column holds exactly one person.</li><li>People can stand on empty floor, chairs and rugs. Tables, shelves, crates, plants, barrels and water are blocked.</li><li>The victim was with exactly one person: the murderer.</li></ul>
-<ul><li><strong>Next to:</strong> directly above, below, left or right, and in the same area.</li><li><strong>Corner:</strong> a square where two walls of its area meet.</li><li><strong>Alone with:</strong> nobody else was in that area, not even the victim.</li><li><strong>The only person:</strong> this was true of nobody else, victim included.</li>
+<div class="two"><ul><li>Each row and each column holds exactly one person.</li><li>People can stand on empty floor, chairs and rugs. Everything else is blocked, water included.</li><li>The victim was with exactly one person: the murderer.</li></ul>
+<ul><li><strong>Next to:</strong> directly above, below, left or right, and in the same area.</li><li><strong>Corner:</strong> a square where two walls of its area meet.</li><li><strong>Alone with:</strong> nobody else was in that area, not even the victim.</li><li><strong>The only person:</strong> this was true of nobody else, victim included.</li><li><strong>Claims:</strong> only suspects marked ★ make claims, and only where the house rule says so. If a claim is a lie, the opposite is true.</li>
 <li id="swapHelp" hidden><strong>Before and after:</strong> the two who changed places took each other's exact squares, so the same squares were in use all evening. A clue with no time was true before and after.</li></ul></div>
 <details style="margin-top:18px"><summary>Show the full solution</summary><ol id="sol"></ol></details></div></section>
 <script type="module" src="src/app.js"></script>

@@ -13,7 +13,7 @@ for (const { id, title } of index) {
   test(`${id}: the plan is well formed`, () => {
     assert.equal(p.id, id); assert.equal(p.title, title); assert.equal(p.people.length, b.n);
     for (const g of [p.areas, p.objects]) { assert.equal(g.length, b.n); g.forEach(r => assert.equal(r.length, b.n)); }
-    p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) was .+\.$/));
+    p.people.forEach(x => assert.match(clueText(p, x), /^(She|He) (was|claims s?he was) .+\.$/));
   });
   test(`${id}: names run A, B, C and so on, and the victim's starts with V`, () => {
     p.people.forEach(x => assert.equal(x.name[0], x.id));

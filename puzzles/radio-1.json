@@ -1,0 +1,266 @@
+{
+ "id": "radio-1",
+ "title": "Dead air at Radio Aurora",
+ "intro": "Vernon the station manager went off the air in the middle of the evening show. Work out where all nine people stood. Whoever was alone in an area with him is the murderer.",
+ "rule": "the murderer lied. One of the three suspects marked with a ★ is the murderer, and that suspect's statement is false. Everyone else told the truth.",
+ "ruleType": "liar",
+ "areas": [
+  "LLLUUUUOO",
+  "LLLUUUUOO",
+  "LLLUUUUOO",
+  "NNUUUUUOO",
+  "NNNNGGGGG",
+  "NNNNGGGGT",
+  "NRRRRGGTT",
+  "CCCRRRTTT",
+  "CCCRRRTTT"
+ ],
+ "objects": [
+  "S.SK..L.S",
+  "..C.NC.TC",
+  "SC.RR.N..",
+  "T.CRR.C.K",
+  ".CT.L.C.T",
+  "C.KS.CRR.",
+  "LC..R..CL",
+  "T.CTRC..B",
+  ".C.L.S.C."
+ ],
+ "areaInfo": {
+  "L": {
+   "name": "Record Library",
+   "the": "the Record Library",
+   "where": "in the Record Library",
+   "colour": "#cbb7e6",
+   "label": [
+    1.4,
+    2
+   ]
+  },
+  "U": {
+   "name": "Studio",
+   "the": "the Studio",
+   "where": "in the Studio",
+   "colour": "#e9b872",
+   "label": [
+    5.5,
+    4
+   ]
+  },
+  "O": {
+   "name": "Control Room",
+   "the": "the Control Room",
+   "where": "in the Control Room",
+   "colour": "#a9cfd6",
+   "label": [
+    8,
+    3
+   ]
+  },
+  "N": {
+   "name": "Newsroom",
+   "the": "the Newsroom",
+   "where": "in the Newsroom",
+   "colour": "#f7b3c2",
+   "label": [
+    0.85,
+    5
+   ]
+  },
+  "G": {
+   "name": "Green Room",
+   "the": "the Green Room",
+   "where": "in the Green Room",
+   "colour": "#b9d8a8",
+   "label": [
+    6,
+    7
+   ]
+  },
+  "T": {
+   "name": "Terrace",
+   "the": "the Terrace",
+   "where": "on the Terrace",
+   "colour": "#c9c3bd",
+   "label": [
+    7.2,
+    8
+   ]
+  },
+  "C": {
+   "name": "Canteen",
+   "the": "the Canteen",
+   "where": "in the Canteen",
+   "colour": "#f6e08c",
+   "label": [
+    1.5,
+    9
+   ]
+  },
+  "R": {
+   "name": "Reception",
+   "the": "the Reception",
+   "where": "in Reception",
+   "colour": "#dd8f86",
+   "label": [
+    4.5,
+    9
+   ]
+  }
+ },
+ "people": [
+  {
+   "id": "A",
+   "name": "Ada",
+   "she": true,
+   "look": {
+    "coat": "#2f6f8f",
+    "hair": "#7a3b1d",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "near",
+    "object": "K"
+   }
+  },
+  {
+   "id": "B",
+   "name": "Basil",
+   "she": false,
+   "star": 1,
+   "look": {
+    "coat": "#8a6a2f",
+    "hair": "#222222",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "column",
+    "edge": "first"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Cleo",
+   "she": true,
+   "star": 1,
+   "look": {
+    "coat": "#54407f",
+    "hair": "#1d1a2b",
+    "style": "long"
+   },
+   "clue": {
+    "type": "column",
+    "edge": "last"
+   }
+  },
+  {
+   "id": "D",
+   "name": "Desmond",
+   "she": false,
+   "look": {
+    "coat": "#2b7d63",
+    "hair": "#c9c9c9",
+    "style": "short"
+   },
+   "clue": {
+    "type": "rows",
+    "who": "A",
+    "by": -4
+   }
+  },
+  {
+   "id": "E",
+   "name": "Edith",
+   "she": true,
+   "look": {
+    "coat": "#b83d6b",
+    "hair": "#d9d3cf",
+    "style": "bun"
+   },
+   "clue": {
+    "type": "near",
+    "object": "L"
+   }
+  },
+  {
+   "id": "F",
+   "name": "Frank",
+   "she": false,
+   "look": {
+    "coat": "#3d5a99",
+    "hair": "#b5532a",
+    "style": "beard"
+   },
+   "clue": {
+    "type": "inner"
+   }
+  },
+  {
+   "id": "G",
+   "name": "Gloria",
+   "she": true,
+   "star": 1,
+   "look": {
+    "coat": "#a8401f",
+    "hair": "#e0a63a",
+    "style": "long"
+   },
+   "clue": {
+    "type": "row",
+    "edge": "first"
+   }
+  },
+  {
+   "id": "H",
+   "name": "Harold",
+   "she": false,
+   "look": {
+    "coat": "#444444",
+    "hair": "#3a2013",
+    "style": "short"
+   },
+   "clue": {
+    "type": "row",
+    "edge": "last"
+   }
+  },
+  {
+   "id": "V",
+   "name": "Vernon",
+   "she": false,
+   "victim": true,
+   "look": {
+    "coat": "#333333",
+    "hair": "#6b4a2a",
+    "style": "short"
+   },
+   "clue": {
+    "type": "victim"
+   }
+  }
+ ],
+ "answer": {
+  "A": 46,
+  "B": 36,
+  "C": 26,
+  "D": 11,
+  "E": 61,
+  "F": 67,
+  "G": 30,
+  "H": 78,
+  "V": 5
+ },
+ "hints": [
+  "Start with the people who cannot lie. Harold was in row 9, so nobody else was. Desmond was four rows north of Ada, so Ada was in row 5 or below, and only one square there is next to a crate. Ada: row 6, column 2. That puts Desmond in row 2.",
+  "Rows 2, 6 and 9 and column 2 are now closed to everyone else. Next to a plant, Edith has row 1 column 6, row 5 column 6 or row 7 column 8. Away from the walls, Frank has row 3 column 5, row 3 column 6, row 8 column 5 or row 8 column 8.",
+  "Now test the suspects' statements. If Basil told the truth, the only free square in column 1 is in row 5. If Cleo told the truth, the only free square in column 9 is in row 3. If Gloria told the truth, she was in row 1. Only one of the three lied.",
+  "Suppose Cleo lied. Basil would be in row 5 and Gloria in row 1, so Edith would be at row 7, column 8, and Gloria in the Studio. Cleo, Frank and Vernon would share rows 3, 4 and 8. With Frank in row 3, Cleo and Vernon would be in rows 4 and 8, which have no area in common. With Frank in row 8, they would be in rows 3 and 4: in the Studio they would have Gloria with them, and in the Control Room one of them would need column 8, which is Edith's. Impossible. Cleo: row 3, column 9.",
+  "Suppose Basil lied. Gloria would be in row 1 and Frank in row 8, because Cleo has row 3. Basil, Edith and Vernon would share rows 4, 5 and 7, and Edith would be in row 5 or row 7. Basil and Vernon would then be in rows 4 and 7, or 4 and 5. With column 2 taken, neither pair of rows has an area in common. Impossible. Basil: row 5, column 1.",
+  "So Gloria lied, and she was not in row 1. Rows 3 and 5 are taken, so Frank was in row 8. That leaves rows 1, 4 and 7 for Edith, Gloria and Vernon.",
+  "If Edith were in row 1, Gloria and Vernon would be in rows 4 and 7, which have no area in common. Edith: row 7, column 8. Row 1 cannot be Gloria's, so it is Vernon's, and Gloria was in row 4.",
+  "Column 8 is taken, so Frank: row 8, column 5. Gloria and Vernon can now only have been together in the Studio. In row 1 that leaves column 6. Vernon: row 1, column 6.",
+  "Nobody else was in the Studio, so Desmond has only the Record Library left in row 2, and columns 1 and 2 are taken. Desmond: row 2, column 3.",
+  "Columns 4 and 7 are left for Gloria and Harold. A plant blocks row 9, column 4. Harold: row 9, column 7. Gloria: row 4, column 4.",
+  "Gloria claimed to be in the first row, but she was in the Studio, alone with Vernon. Gloria is the murderer."
+ ]
+}

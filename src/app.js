@@ -4,7 +4,7 @@ import { OBJECT_ART, face } from './art.js';
 const $ = id => document.getElementById(id);
 const say = t => { $('msg').textContent = t; };
 let p, b, state, past, chosen = null, noting = false, early = false; // early: the board shows the time before the swap
-const empty = () => ({ pos: {}, x: {}, notes: {}, notesBefore: {}, swap: ['', ''], auto: false, hint: 0, renamed: true });
+const empty = () => ({ pos: {}, x: {}, notes: {}, notesBefore: {}, marks: {}, swap: ['', ''], auto: false, hint: 0, renamed: true });
 
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -77,6 +77,12 @@ function draw() {
     $('p' + id).ariaPressed = chosen === id;
     $('p' + id).classList.toggle('in', id in state.pos);
   }
+  for (const { id, name } of suspects()) { // 'liar' cases: what the player thinks of each statement
+    const m = state.marks[id];
+    $('s' + id).textContent = `${name}: ${m === 'lie' ? '✕ lied' : m === 'true' ? '✓ true' : '?'}`;
+    $('s' + id).ariaPressed = !!m;
+    $('p' + id).classList.toggle('lie', m === 'lie');
+  }
   if (p.ruleType === 'swap') {
     $('tBefore').ariaPressed = early; $('tAfter').ariaPressed = !early;
     $('cells').closest('.board').classList.toggle('early', early);
@@ -85,6 +91,7 @@ function draw() {
   $('mPlace').ariaPressed = !noting; $('mNote').ariaPressed = noting; $('auto').checked = state.auto;
 }
 
+const suspects = () => p.ruleType === 'liar' ? p.people.filter(x => x.star) : [];
 const full = () => p.people.every(x => x.id in state.pos);
 function verdict() {
   if (p.ruleType === 'swap' && !pair()) return say('Everyone is placed. Now choose the two who changed places.');
@@ -92,13 +99,21 @@ function verdict() {
   if (!right) return say('Everyone is placed, but something does not fit the clues yet.');
   early = false; draw(); // end on the time of the murder
   const m = murderer(p), v = p.people.find(x => x.victim);
-  say(`Case closed. ${m.name} was alone ${p.areaInfo[b.area(p.answer[v.id])].where} with ${v.name}: ${m.she ? 'she' : 'he'} is the murderer.`);
+  const lie = p.ruleType === 'liar' ? `, and ${m.she ? 'her' : 'his'} statement was the lie` : '';
+  say(`Case closed. ${m.name} was alone ${p.areaInfo[b.area(p.answer[v.id])].where} with ${v.name}: ${m.she ? 'she' : 'he'} is the murderer${lie}.`);
 }
 
 $('ppl').onclick = e => {
   const id = e.target.closest('button')?.dataset.p; if (!id) return;
   chosen = chosen === id ? null : id; draw();
   if (chosen) say(noting ? 'Choose squares to note this person in.' : 'Now choose a square.');
+};
+$('claims').onclick = e => {
+  const id = e.target.closest('button')?.dataset.s; if (!id) return;
+  remember();
+  const next = { undefined: 'lie', lie: 'true' }[state.marks[id]];
+  if (next) state.marks[id] = next; else delete state.marks[id];
+  save(); draw();
 };
 $('cells').onclick = e => {
   const cell = e.target.closest('button'); if (!cell) return;
@@ -153,6 +168,7 @@ async function open(id) {
   store.set('last', id);
   $('title').textContent = p.title; $('intro').textContent = p.intro; $('rule').textContent = p.rule;
   $('ppl').innerHTML = p.people.map(x => `<button id="p${x.id}" data-p="${x.id}" class="${x.victim ? 'vic' : ''}">${face(x)}<span><strong>${x.name}${x.star ? ' ★' : ''}</strong>${x.victim ? 'The victim. ' : ''}${clueText(p, x)}</span></button>`).join('');
+  $('claims').innerHTML = suspects().length ? '<span>Who lied?</span>' + suspects().map(x => `<button id="s${x.id}" data-s="${x.id}"></button>`).join('') : '';
   $('sol').innerHTML = hints().map(h => `<li>${h}</li>`).join(''); $('sol').closest('details').open = false;
   $('times').hidden = $('swaps').hidden = $('swapHelp').hidden = p.ruleType !== 'swap';
   $('cells').closest('.board').classList.remove('early');
