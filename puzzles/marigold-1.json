@@ -113,7 +113,7 @@
  "people": [
   {
    "id": "A",
-   "name": "Adelaide",
+   "name": "Annie",
    "she": true,
    "star": true,
    "look": {
@@ -260,11 +260,11 @@
   "Floyd was in the Cabins. Column 1 and row 4 are taken, which leaves row 3 or row 5, both in column 2. So columns 1 and 2 are now closed to everyone else.",
   "There are four crew. With one of them on the keel, the other three could not be split evenly, so no crew member was in column 5. Harvey needs a rug outside columns 1 and 5. That leaves row 7, in column 4 or column 6.",
   "Etta was next to a table. Row 4, row 7, columns 1 and 2 and the keel are closed to her. That leaves row 5 column 8, row 6 column 9 and row 9 column 3.",
-  "Adelaide was four columns east of Goldie, and Connie two columns west of Adelaide. So Goldie, Connie and Adelaide were in columns 3, 5 and 7, or 4, 6 and 8, or 5, 7 and 9. Adelaide was on the starboard side every time, so exactly one of the other three crew was there with her.",
-  "It was not 4, 6 and 8, because that takes both of Harvey's columns. Suppose it was 3, 5 and 7. Column 3 would be taken, so Etta would be on the starboard side. Bram and Harvey would both have to be on the port side, where only column 4 is left. Impossible. So Goldie was in column 5, Connie in column 7 and Adelaide in column 9.",
-  "In column 9, row 4 is taken and row 6 is next to a table. Adelaide: row 8, column 9.",
+  "Annie was four columns east of Goldie, and Connie two columns west of Annie. So Goldie, Connie and Annie were in columns 3, 5 and 7, or 4, 6 and 8, or 5, 7 and 9. Annie was on the starboard side every time, so exactly one of the other three crew was there with her.",
+  "It was not 4, 6 and 8, because that takes both of Harvey's columns. Suppose it was 3, 5 and 7. Column 3 would be taken, so Etta would be on the starboard side. Bram and Harvey would both have to be on the port side, where only column 4 is left. Impossible. So Goldie was in column 5, Connie in column 7 and Annie in column 9.",
+  "In column 9, row 4 is taken and row 6 is next to a table. Annie: row 8, column 9.",
   "Etta was at row 5 column 8 or row 9 column 3. Suppose it was row 9, column 3. Bram and Harvey would be on opposite sides, in columns 4 and 6, and Virgil would be in column 8. But rows 4, 8 and 9 are taken there, row 5 is next to a table, and the rest is blocked. Impossible. Etta: row 5, column 8.",
-  "Adelaide and Etta were on the starboard side, so Bram and Harvey were on the port side. Harvey: row 7, column 4. Bram was in column 3, and Virgil gets column 6.",
+  "Annie and Etta were on the starboard side, so Bram and Harvey were on the port side. Harvey: row 7, column 4. Bram was in column 3, and Virgil gets column 6.",
   "Row 5 is taken, so Floyd: row 3, column 2. Goldie was on a chair in column 5, and only row 1 is left. Goldie: row 1, column 5. Bram was on the Foredeck, and rows 1 and 3 are taken. Bram: row 2, column 3.",
   "Rows 6 and 9 are left for Connie and Virgil. A crate blocks row 9, column 6. Virgil: row 6, column 6. Connie: row 9, column 7.",
   "Virgil was in the Theatre, and the only other person there was Harvey. Harvey is the murderer."
